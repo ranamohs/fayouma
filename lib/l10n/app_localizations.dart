@@ -1070,43 +1070,49 @@ abstract class AppLocalizations {
   /// No description provided for @boarding_title1.
   ///
   /// In en, this message translates to:
-  /// **'Get the car to your door'**
+  /// **'Explore Fayoum\'s|Hidden Wonders'**
   String get boarding_title1;
 
   /// No description provided for @boarding_desc1.
   ///
   /// In en, this message translates to:
-  /// **'Book your ride in just a few taps and arrive without any hassle.'**
+  /// **'Discover breathtaking waterfalls, lakes, and landscapes waiting for you.'**
   String get boarding_desc1;
 
   /// No description provided for @boarding_title2.
   ///
   /// In en, this message translates to:
-  /// **'Track your ride live'**
+  /// **'Adventure|Awaits'**
   String get boarding_title2;
 
   /// No description provided for @boarding_desc2.
   ///
   /// In en, this message translates to:
-  /// **'Stay updated with your driver location and trip details in real time'**
+  /// **'Experience desert safaris, camping, sandboarding, and unforgettable moments.'**
   String get boarding_desc2;
 
   /// No description provided for @boarding_title3.
   ///
   /// In en, this message translates to:
-  /// **'Pay your way anytime'**
+  /// **'Discover|History & Culture'**
   String get boarding_title3;
 
   /// No description provided for @boarding_desc3.
   ///
   /// In en, this message translates to:
-  /// **'Enjoy flexible payment options with a smooth and secure experience.'**
+  /// **'Explore ancient landmarks, local crafts, and authentic Fayoum traditions.'**
   String get boarding_desc3;
+
+  /// No description provided for @start_exploring.
+  ///
+  /// In en, this message translates to:
+  /// **'Start Exploring Fayoum'**
+  String get start_exploring;
 
   /// No description provided for @skip.
   ///
   /// In en, this message translates to:
-  /// **'SKIP'**
+  /// **'Skip'**
   String get skip;
 
   /// No description provided for @next.
@@ -1162,40 +1168,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comment'**
   String get comment;
-
-  /// No description provided for @submit.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit'**
-  String get submit;
-
-  /// No description provided for @rating_experience.
-  ///
-  /// In en, this message translates to:
-  /// **'How was your experience with this trip?'**
-  String get rating_experience;
-
-  /// No description provided for @trip_status_now.
-  ///
-  /// In en, this message translates to:
-  /// **'Trip Status Now'**
-  String get trip_status_now;
-
-  /// No description provided for @your_booking_status.
-  ///
-  /// In en, this message translates to:
-  /// **'Your Booking Status'**
-  String get your_booking_status;
-
-  String get my_Bookings;
-
-  String get select_location_on_the_map;
-
-
-
-  String get search;
-
-
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

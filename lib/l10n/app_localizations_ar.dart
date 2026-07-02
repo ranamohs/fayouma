@@ -198,7 +198,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get create_trips => 'إنشاء رحلات';
 
   @override
-  String get location_service_desc => 'قم ب انشاء رحلات جديده لتبدأ يومك';
+  String get location_service_desc => 'لتزويدك بتوصيات مخصصة، يرجى تمكين خدمات الموقع على جهازك.';
 
   @override
   String get create_trip => 'إنشاء رحلة';
@@ -369,13 +369,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get status => 'الحالة';
 
   @override
-  String get trips_price => 'اسعار الرحلات';
+  String get trips_price => 'سعر الرحلات';
 
   @override
   String get another_trips => 'رحلات أخرى';
 
   @override
-  String get intercity_trips_desc => 'رحلات بين المحافظات بأسعار معقولة';
+  String get intercity_trips_desc => 'رحلات بين المدن بأسعار معقولة';
 
   @override
   String get new_trip => 'رحلة جديدة';
@@ -497,22 +497,25 @@ class AppLocalizationsAr extends AppLocalizations {
   String get my_earnings => 'أرباحي';
 
   @override
-  String get boarding_title1 => 'احصل على السيارة عند باب منزلك';
+  String get boarding_title1 => 'استكشف عجائب|الفيوم الخفية';
 
   @override
-  String get boarding_desc1 => 'احجز رحلتك بلمسات بسيطة واصل دون أي متاعب.';
+  String get boarding_desc1 => 'اكتشف الشلالات والبحيرات والمناظر الطبيعية الخلابة التي تنتظرك.';
 
   @override
-  String get boarding_title2 => 'تتبع رحلتك مباشرة';
+  String get boarding_title2 => 'المغامرة|بانتظارك';
 
   @override
-  String get boarding_desc2 => 'ابق على اطلاع بموقع سائقك وتفاصيل الرحلة في الوقت الفعلي';
+  String get boarding_desc2 => 'استمتع برحلات السفاري الصحراوية، والتخييم، والتزلج على الرمال، ولحظات لا تُنسى.';
 
   @override
-  String get boarding_title3 => 'ادفع طريقتك في أي وقت';
+  String get boarding_title3 => 'اكتشف|التاريخ والثقافة';
 
   @override
-  String get boarding_desc3 => 'استمتع بخيارات دفع مرنة مع تجربة سلسة وآمنة.';
+  String get boarding_desc3 => 'استكشف المعالم الأثرية، والحرف المحلية، وتقاليد الفيوم الأصيلة.';
+
+  @override
+  String get start_exploring => 'ابدأ استكشاف الفيوم';
 
   @override
   String get skip => 'تخطي';
@@ -543,26 +546,4 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get comment => 'تعليق';
-
-  @override
-  String get submit => 'إرسال';
-
-  @override
-  String get rating_experience => 'كيف كانت تجربتك في هذه الرحلة؟';
-
-
-  @override
-  String get trip_status_now => 'حالة الرحلة الان';
-
-  @override
-  String get your_booking_status => 'حالة الحجز بتاعك';
-
-  @override
-  String get my_Bookings => 'حجوزاتي';
-
-  @override
-  String get search => 'ابحث';
-
-  String get select_location_on_the_map => 'حدد الموقع علي الخريطه';
-
 }

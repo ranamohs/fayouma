@@ -52,7 +52,7 @@ class _ClientAllTripsViewState extends State<ClientAllTripsView> {
         backgroundColor: AppColors.white,
         elevation: 0,
         title: Text(
-          language.my_Bookings,
+          "my_Bookings",
           style: AppStyles.styleBold16(context).copyWith(color: Colors.black),
         ),
       ),

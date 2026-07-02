@@ -132,7 +132,7 @@ class ClientRequestCard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            '${language.trip_status_now}: ',
+                            'Trip Status Now: ',
                             style: AppStyles.styleRegular10(context).copyWith(color: Colors.grey),
                           ),
                           Container(
@@ -152,7 +152,7 @@ class ClientRequestCard extends StatelessWidget {
                       Row(
                         children: [
                           Text(
-                            '${language.your_booking_status}: ',
+                            'your_booking_status: ',
                             style: AppStyles.styleRegular10(context).copyWith(color: Colors.grey),
                           ),
                           Container(

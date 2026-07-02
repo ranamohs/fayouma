@@ -51,7 +51,7 @@ abstract class AppColors {
 
   ////////////////////
   static const Color scaffold = Color(0xFFF8F1E3);
-  static const Color primaryColor = Color(0xFF153647);
+  static const Color primaryColor = Color(0xFF1A5061);
   static const Color secondaryColor = Color(0xFFC89B3C);
   static const Color lightBlueColor = Color(0xff6F7D8C);
   static const Color babyBlue = Color(0xFFC8DDF8);

@@ -497,25 +497,28 @@ class AppLocalizationsEn extends AppLocalizations {
   String get my_earnings => 'My Earnings';
 
   @override
-  String get boarding_title1 => 'Get the car to your door';
+  String get boarding_title1 => 'Explore Fayoum\'s|Hidden Wonders';
 
   @override
-  String get boarding_desc1 => 'Book your ride in just a few taps and arrive without any hassle.';
+  String get boarding_desc1 => 'Discover breathtaking waterfalls, lakes, and landscapes waiting for you.';
 
   @override
-  String get boarding_title2 => 'Track your ride live';
+  String get boarding_title2 => 'Adventure|Awaits';
 
   @override
-  String get boarding_desc2 => 'Stay updated with your driver location and trip details in real time';
+  String get boarding_desc2 => 'Experience desert safaris, camping, sandboarding, and unforgettable moments.';
 
   @override
-  String get boarding_title3 => 'Pay your way anytime';
+  String get boarding_title3 => 'Discover|History & Culture';
 
   @override
-  String get boarding_desc3 => 'Enjoy flexible payment options with a smooth and secure experience.';
+  String get boarding_desc3 => 'Explore ancient landmarks, local crafts, and authentic Fayoum traditions.';
 
   @override
-  String get skip => 'SKIP';
+  String get start_exploring => 'Start Exploring Fayoum';
+
+  @override
+  String get skip => 'Skip';
 
   @override
   String get next => 'NEXT';
@@ -543,26 +546,4 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comment => 'Comment';
-
-  @override
-  String get submit => 'Submit';
-
-  @override
-  String get rating_experience => 'How was your experience with this trip?';
-
-
-  @override
-  String get trip_status_now => 'Trip Status Now';
-
-  @override
-  String get your_booking_status => 'Your Booking Status';
-
-  @override
-  String get my_Bookings => 'My Bookings';
-
-  @override
-  String get search => 'Search';
-
-  @override
-  String get select_location_on_the_map => 'Select location on the map';
 }

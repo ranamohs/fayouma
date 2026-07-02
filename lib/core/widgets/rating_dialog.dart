@@ -66,7 +66,7 @@ class _RatingDialogState extends State<RatingDialog> {
               ),
               SizedBox(height: 8.h),
               Text(
-                language.rating_experience,
+                "rating_experience",
                 style: AppStyles.styleRegular14(context).copyWith(color: Colors.grey),
                 textAlign: TextAlign.center,
               ),
@@ -141,7 +141,7 @@ class _RatingDialogState extends State<RatingDialog> {
                         child: const CircularProgressIndicator(color: Colors.white, strokeWidth: 2),
                       )
                           : Text(
-                        language.submit,
+                        "submit",
                         style: AppStyles.styleBold16(context).copyWith(color: Colors.white),
                       ),
                     ),

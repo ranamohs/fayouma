@@ -117,8 +117,8 @@ class _LoginViewBodyState extends State<LoginViewBody> {
         Positioned.fill(
           child: Container(
             color: Colors.white,
-            child: SvgPicture.asset(
-              AppImages.svgs.loginBg,
+            child: Image.asset(
+              AppImages.pngs.loginBg,
               fit: BoxFit.cover,
             ),
           ),
@@ -145,7 +145,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                       SizedBox(height: 30.h),
                       Image.asset(
                         AppImages.pngs.logoImage,
-                        height: 280.h,
+                        height: 150.h,
                         fit: BoxFit.contain,
                       ),
                       Padding(

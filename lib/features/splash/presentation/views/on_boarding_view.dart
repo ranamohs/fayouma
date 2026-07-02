@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:flutter_svg/svg.dart' as Assets;
 import 'package:fayouma/core/navigation/navigation.dart';
 import 'package:fayouma/core/resources/app_colors.dart';
 
@@ -24,17 +23,17 @@ class _OnBoardingViewState extends State<OnBoardingView> {
     final language = AppLocalizations.of(context)!;
     final List<OnBoardingData> pages = [
       OnBoardingData(
-        image:  AppImages.svgs.boarding1,
+        image: AppImages.pngs.boarding1,
         title: language.boarding_title1,
         description: language.boarding_desc1,
       ),
       OnBoardingData(
-        image:  AppImages.svgs.boarding2,
+        image: AppImages.pngs.boarding2,
         title: language.boarding_title2,
         description: language.boarding_desc2,
       ),
       OnBoardingData(
-        image:  AppImages.svgs.boarding3,
+        image: AppImages.pngs.boarding3,
         title: language.boarding_title3,
         description: language.boarding_desc3,
       ),
@@ -42,128 +41,144 @@ class _OnBoardingViewState extends State<OnBoardingView> {
 
     return Scaffold(
       backgroundColor: AppColors.scaffold,
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: PageView.builder(
-                controller: _pageController,
-                itemCount: pages.length,
-                onPageChanged: (index) {
-                  setState(() {
-                    _currentIndex = index;
-                  });
-                },
-                itemBuilder: (context, index) {
-                  return _OnBoardingPage(data: pages[index]);
-                },
+      body: Stack(
+        children: [
+          PageView.builder(
+            controller: _pageController,
+            itemCount: pages.length,
+            onPageChanged: (index) {
+              setState(() {
+                _currentIndex = index;
+              });
+            },
+            itemBuilder: (context, index) {
+              return _OnBoardingPage(data: pages[index]);
+            },
+          ),
+          // Positioned(
+          //   top: MediaQuery.of(context).padding.top + 20.h,
+          //   left: 0,
+          //   right: 0,
+          //   child: Column(
+          //     children: [
+          //       Image.asset(
+          //         AppImages.pngs.logo,
+          //         height: 100.h,
+          //         fit: BoxFit.contain,
+          //       ),
+          //     ],
+          //   ),
+          // ),
+          Positioned(
+            top: MediaQuery.of(context).padding.top + -10.h,
+            right: 14.w,
+            child: TextButton(
+              onPressed: () {
+                NavigationHelper.navigateTo(AppRoute.LOGIN, clean: true);
+              },
+              child: Text(
+                language.skip,
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w700,
+
+                ),
               ),
             ),
-            _buildFooter(pages.length),
-          ],
-        ),
+          ),
+          Positioned(
+            bottom: 40.h,
+            left: 24.w,
+            right: 24.w,
+            child: _buildFooter(pages.length),
+          ),
+        ],
       ),
     );
   }
 
   Widget _buildFooter(int totalPages) {
     final language = AppLocalizations.of(context)!;
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 32.h),
-      child: Column(
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: List.generate(
-              totalPages,
-                  (index) => _dot(isActive: _currentIndex == index),
+    final isLastPage = _currentIndex == totalPages - 1;
+
+    return Row(
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: List.generate(
+            totalPages,
+                (index) => _dot(isActive: _currentIndex == index),
+          ),
+        ),
+        if (!isLastPage)
+          GestureDetector(
+            onTap: () {
+              _pageController.nextPage(
+                duration: const Duration(milliseconds: 800),
+                curve: Curves.easeInOutQuart,
+              );
+            },
+            child: Container(
+              width: 50.w,
+              height: 50.w,
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                color: AppColors.secondaryColor,
+              ),
+              child: const Icon(
+                Icons.arrow_forward,
+                color: Colors.white,
+              ),
+            ),
+          )
+        else
+          GestureDetector(
+            onTap: () {
+              NavigationHelper.navigateTo(AppRoute.LOGIN, clean: true);
+            },
+            child: Container(
+              padding: EdgeInsets.symmetric(horizontal: 24.w, vertical: 12.h),
+              decoration: BoxDecoration(
+                color: AppColors.secondaryColor,
+                borderRadius: BorderRadius.circular(25.r),
+              ),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    language.start_exploring,
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 14.sp,
+                      fontWeight: FontWeight.w600,
+                      fontFamily: 'Cairo',
+                    ),
+                  ),
+                  SizedBox(width: 8.w),
+                  const Icon(
+                    Icons.arrow_forward,
+                    color: Colors.white,
+                    size: 18,
+                  ),
+                ],
+              ),
             ),
           ),
-          SizedBox(height: 60.h),
-          Row(
-            mainAxisAlignment: _currentIndex == totalPages - 1
-                ? MainAxisAlignment.end
-                : MainAxisAlignment.spaceBetween,
-            children: [
-              if (_currentIndex < totalPages - 1)
-                GestureDetector(
-                  onTap: () {
-                    NavigationHelper.navigateTo(AppRoute.LOGIN, clean: true);
-                  },
-                  child: _button(
-                    title: language.skip,
-                    backgroundColor: Colors.white,
-                    textColor: const Color(0xffA7A7A7),
-                    shadowColor: Colors.black.withOpacity(0.2),
-                  ),
-                ),
-              GestureDetector(
-                onTap: () {
-                  if (_currentIndex < totalPages - 1) {
-                    _pageController.nextPage(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeInOut,
-                    );
-                  } else {
-                    NavigationHelper.navigateTo(AppRoute.LOGIN, clean: true);
-                  }
-                },
-                child: _button(
-                  title: language.next,
-                  backgroundColor: const Color(0xff162D4B),
-                  textColor: Colors.white,
-                  shadowColor: const Color(0xff162D4B).withOpacity(0.4),
-                ),
-              ),
-            ],
-          ),
-        ],
-      ),
+      ],
     );
   }
 
   Widget _dot({required bool isActive}) {
-    return Container(
-      width: 8.w,
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 300),
+      width: isActive ? 12.w : 8.w,
       height: 8.w,
-      margin: EdgeInsets.symmetric(horizontal: 7.w),
+      margin: EdgeInsets.symmetric(horizontal: 4.w),
       decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: isActive ? const Color(0xff162D4B) : const Color(0xffD8D8D8),
-      ),
-    );
-  }
-
-  Widget _button({
-    required String title,
-    required Color backgroundColor,
-    required Color textColor,
-    required Color shadowColor,
-  }) {
-    return Container(
-      width: 116.w,
-      height: 35.h,
-      decoration: BoxDecoration(
-        color: backgroundColor,
-        borderRadius: BorderRadius.circular(9.r),
-        boxShadow: [
-          BoxShadow(
-            color: shadowColor,
-            blurRadius: 8,
-            offset: const Offset(3, 4),
-          ),
-        ],
-      ),
-      child: Center(
-        child: Text(
-          title,
-          style: TextStyle(
-            fontSize: 11.sp,
-            fontWeight: FontWeight.w800,
-            letterSpacing: 1.2,
-            color: textColor,
-          ),
-        ),
+        borderRadius: BorderRadius.circular(4.r),
+        color: isActive ? AppColors.secondaryColor : Colors.white.withOpacity(0.5),
       ),
     );
   }
@@ -176,41 +191,72 @@ class _OnBoardingPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Padding(
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
-      child: Column(
-        children: [
-          SizedBox(height: 80.h),
-          SvgPicture.asset(
+    final titleParts = data.title.split('|');
+    return Stack(
+      children: [
+        Positioned.fill(
+          child: Image.asset(
             data.image,
-            height: 235.h,
-            width: 340.w,
-            fit: BoxFit.contain,
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
           ),
-          SizedBox(height: 80.h),
-          Text(
-            data.title,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 16.sp,
-              fontWeight: FontWeight.w800,
-              color: const Color(0xff3D5873),
-              height: 1.2,
+        ),
+        Positioned.fill(
+          child: Container(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Colors.black.withOpacity(0.2),
+                  Colors.transparent,
+                  Colors.black.withOpacity(0.2),
+                  Colors.black.withOpacity(0.8),
+                ],
+                stops: const [0.0, 0.4, 0.6, 1.0],
+              ),
             ),
           ),
-          SizedBox(height: 12.h),
-          Text(
-            data.description,
-            textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 10.sp,
-              fontWeight: FontWeight.w700,
-              color: const Color(0xffC1C5CE),
-              height: 1.7,
-            ),
+        ),
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 24.w),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.end,
+            children: [
+              Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: titleParts.asMap().entries.map((entry) {
+                  int idx = entry.key;
+                  String part = entry.value;
+                  return Text(
+                    part,
+                    style: TextStyle(
+                      fontSize: 40.sp,
+                      fontWeight: FontWeight.bold,
+                      color: idx == 0 ? Colors.white : AppColors.secondaryColor,
+                      height: 1.1,
+
+                    ),
+                  );
+                }).toList(),
+              ),
+              SizedBox(height: 20.h),
+              Text(
+                data.description,
+                style: TextStyle(
+                  fontSize: 16.sp,
+                  fontWeight: FontWeight.w400,
+                  color: Colors.white.withOpacity(0.9),
+                  height: 1.5,
+
+                ),
+              ),
+              SizedBox(height: 120.h),
+            ],
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

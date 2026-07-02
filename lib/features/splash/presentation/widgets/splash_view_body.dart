@@ -14,67 +14,32 @@ class SplashViewBody extends StatefulWidget {
 }
 
 class _SplashViewBodyState extends State<SplashViewBody>
-    with TickerProviderStateMixin {
-  late final AnimationController _mainController;
-  late final AnimationController _pulseController;
-  late final AnimationController _shineController;
-
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller;
   late final Animation<double> _fadeAnimation;
   late final Animation<double> _scaleAnimation;
-  late final Animation<double> _rotationAnimation;
-  late final Animation<double> _pulseAnimation;
 
   @override
   void initState() {
     super.initState();
 
-    _mainController = AnimationController(
+    _controller = AnimationController(
       vsync: this,
-      duration: const Duration(milliseconds: 1300),
-    );
-
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 900),
-    );
-
-    _shineController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 1400),
+      duration: const Duration(milliseconds: 2000),
     );
 
     _fadeAnimation = CurvedAnimation(
-      parent: _mainController,
-      curve: Curves.easeOut,
+      parent: _controller,
+      curve: Curves.easeIn,
     );
 
     _scaleAnimation = Tween<double>(
-      begin: 0.45,
+      begin: 0.8,
       end: 1.0,
     ).animate(
       CurvedAnimation(
-        parent: _mainController,
-        curve: Curves.elasticOut,
-      ),
-    );
-
-    _rotationAnimation = Tween<double>(
-      begin: -0.08,
-      end: 0.0,
-    ).animate(
-      CurvedAnimation(
-        parent: _mainController,
+        parent: _controller,
         curve: Curves.easeOutBack,
-      ),
-    );
-
-    _pulseAnimation = Tween<double>(
-      begin: 1.0,
-      end: 1.06,
-    ).animate(
-      CurvedAnimation(
-        parent: _pulseController,
-        curve: Curves.easeInOut,
       ),
     );
 
@@ -82,12 +47,9 @@ class _SplashViewBodyState extends State<SplashViewBody>
   }
 
   Future<void> _startSplashAnimation() async {
-    await _mainController.forward();
+    await _controller.forward();
 
-    _pulseController.repeat(reverse: true);
-    _shineController.repeat();
-
-    await Future.delayed(const Duration(seconds: 4));
+    await Future.delayed(const Duration(seconds: 5));
 
     if (!mounted) return;
 
@@ -103,9 +65,7 @@ class _SplashViewBodyState extends State<SplashViewBody>
 
   @override
   void dispose() {
-    _mainController.dispose();
-    _pulseController.dispose();
-    _shineController.dispose();
+    _controller.dispose();
     super.dispose();
   }
 
@@ -116,133 +76,26 @@ class _SplashViewBodyState extends State<SplashViewBody>
       body: Stack(
         children: [
           Positioned.fill(
-            child: CustomPaint(
-              painter: SplashBackgroundPainter(),
+            child: Image.asset(
+              AppImages.pngs.splashImage,
+              fit: BoxFit.cover,
             ),
           ),
-
           Center(
-            child: AnimatedBuilder(
-              animation: Listenable.merge([
-                _mainController,
-                _pulseController,
-                _shineController,
-              ]),
-              builder: (context, child) {
-                return FadeTransition(
-                  opacity: _fadeAnimation,
-                  child: Transform.rotate(
-                    angle: _rotationAnimation.value,
-                    child: Transform.scale(
-                      scale: _scaleAnimation.value * _pulseAnimation.value,
-                      child: Container(
-                        width: 240.w,
-                        height: 240.w,
-                        padding: EdgeInsets.all(22.w),
-                        decoration: BoxDecoration(
-                          shape: BoxShape.circle,
-                          color: AppColors.scaffold,
-                          boxShadow: [
-                            BoxShadow(
-                              color: AppColors.primaryColor.withOpacity(0.18),
-                              blurRadius: 35,
-                              spreadRadius: 5,
-                              offset: const Offset(0, 12),
-                            ),
-                          ],
-                        ),
-                        child: ClipOval(
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Image.asset(
-                                AppImages.pngs.logoImage,
-                                width: 170.w,
-                                fit: BoxFit.contain,
-                              ),
-
-                              Positioned.fill(
-                                child: IgnorePointer(
-                                  child: Transform.translate(
-                                    offset: Offset(
-                                      -260.w + (_shineController.value * 520.w),
-                                      0,
-                                    ),
-                                    child: Transform.rotate(
-                                      angle: -0.55,
-                                      child: Container(
-                                        width: 65.w,
-                                        decoration: BoxDecoration(
-                                          gradient: LinearGradient(
-                                            colors: [
-                                              Colors.transparent,
-                                              Colors.white.withOpacity(0.0),
-                                              Colors.white.withOpacity(0.55),
-                                              Colors.white.withOpacity(0.0),
-                                              Colors.transparent,
-                                            ],
-                                            begin: Alignment.topCenter,
-                                            end: Alignment.bottomCenter,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                );
-              },
+            child: FadeTransition(
+              opacity: _fadeAnimation,
+              child: ScaleTransition(
+                scale: _scaleAnimation,
+                child: Image.asset(
+                  AppImages.pngs.logo,
+                  width: 250.w,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ),
           ),
-
         ],
       ),
     );
   }
-}
-
-class SplashBackgroundPainter extends CustomPainter {
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint1 = Paint()
-      ..color = AppColors.primaryColor.withOpacity(0.055)
-      ..style = PaintingStyle.fill;
-
-    final paint2 = Paint()
-      ..color = AppColors.primaryColor.withOpacity(0.035)
-      ..style = PaintingStyle.fill;
-
-    canvas.drawCircle(
-      Offset(size.width * 0.12, size.height * 0.18),
-      90,
-      paint1,
-    );
-
-    canvas.drawCircle(
-      Offset(size.width * 0.88, size.height * 0.82),
-      120,
-      paint2,
-    );
-
-    canvas.drawCircle(
-      Offset(size.width * 0.95, size.height * 0.22),
-      55,
-      paint1,
-    );
-
-    canvas.drawCircle(
-      Offset(size.width * 0.05, size.height * 0.78),
-      70,
-      paint2,
-    );
-  }
-
-  @override
-  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }

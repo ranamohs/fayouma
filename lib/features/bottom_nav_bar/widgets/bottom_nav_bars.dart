@@ -176,7 +176,7 @@ class _AuthorizedBottomNavBarState extends State<AuthorizedBottomNavBar> {
           BottomNavigationBarItem(
             icon: const Icon(IconsaxPlusLinear.location),
             label: isClient
-                ? AppLocalizations.of(context)!.my_Bookings
+                ? "my_Bookings"
                 : AppLocalizations.of(context)!.my_rides,
           ),
           BottomNavigationBarItem(

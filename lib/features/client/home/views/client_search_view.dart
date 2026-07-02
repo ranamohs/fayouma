@@ -186,7 +186,7 @@ class _ClientSearchViewState extends State<ClientSearchView> {
 
             _buildActionTile(
               icon: IconsaxPlusLinear.send_2,
-              title:  language.select_location_on_the_map,
+              title:  "select_location_on_the_map",
               onTap: () async {
                 final result = await Navigator.push(
                   context,
@@ -255,7 +255,7 @@ class _ClientSearchViewState extends State<ClientSearchView> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
               ),
               child: Text(
-                 language.search,
+                 "search",
                 style: AppStyles.styleBold14(context).copyWith(color: Colors.white),
               ),
             ),

@@ -10,10 +10,7 @@ class Svgs {
   final String no_Internet = "assets/svg/no_internet.svg";
   final String x = "assets/svg/x.svg";
   final String error = "assets/svg/error.svg";
-  final String boarding1 = "assets/svg/boarding1.svg";
-  final String boarding2 = "assets/svg/boarding2.svg";
-  final String boarding3 = "assets/svg/boarding3.svg";
-  final String loginBg = "assets/svg/login_bg.svg";
+
   final String selectRole = "assets/svg/select_role.svg";
   final String signup = "assets/svg/signup.svg";
   final String forgotPassword = "assets/svg/forgot_password.svg";
@@ -25,11 +22,22 @@ class Svgs {
 
 
 
+
+
 }
 
 class Pngs {
   final String logo = "assets/png/logo.png";
   final String logoImage = "assets/png/logo.png";
+
+  final String boarding1 = "assets/png/boarding1.png";
+  final String boarding2 = "assets/png/boarding2.png";
+  final String boarding3 = "assets/png/boarding3.png";
+  final String loginBg = "assets/png/login_image.png";
+
+  final String splashImage = "assets/png/splash_bg.png";
+
+
 
 }
 
