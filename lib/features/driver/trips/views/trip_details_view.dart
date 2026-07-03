@@ -247,7 +247,7 @@ class _TripDetailsViewState extends State<TripDetailsView> {
                                             : () => context.read<TripCubit>().confirmTrip(trip!.id),
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor:
-                                          trip.status == 'completed' ? AppColors.primaryColor : AppColors.greenColor,
+                                          trip.status == 'completed' ? AppColors.primaryColor : AppColors.primaryColor,
                                           minimumSize: Size(double.infinity, 56.h),
                                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
                                         ),

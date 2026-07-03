@@ -387,7 +387,7 @@ class _ActiveTripViewState extends State<ActiveTripView> {
                                         },
                                         style: ElevatedButton.styleFrom(
                                           backgroundColor:
-                                          AppColors.greenColor,
+                                          AppColors.primaryColor,
                                           minimumSize: Size(
                                             double.infinity,
                                             56.h,

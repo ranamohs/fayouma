@@ -275,7 +275,7 @@ class _ClientActiveTripViewState extends State<ClientActiveTripView> {
                         decoration: BoxDecoration(
                           color: _driverLatLng == null
                               ? Colors.orange
-                              : AppColors.greenColor,
+                              : AppColors.primaryColor,
                           shape: BoxShape.circle,
                         ),
                       ),

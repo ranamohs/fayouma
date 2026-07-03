@@ -30,7 +30,6 @@ abstract class AppColors {
   static const Color darkGry = Color(0xFF414141);
   static const Color searchColor = Color(0xFFD9D9D9);
   static const Color bottomColor = Color(0xFFE9E8DA);
-  static const Color brownColor = Color(0xff4B3425);
 
 
   static const splashColor =  Color(0xFfF2CDAC);
@@ -51,12 +50,14 @@ abstract class AppColors {
 
   ////////////////////
   static const Color scaffold = Color(0xFFF8F1E3);
-  static const Color primaryColor = Color(0xFF1A5061);
-  static const Color secondaryColor = Color(0xFFC89B3C);
+  static const Color primaryColor = Color(0xFF184F5A);
+
+
+  static const Color secondaryColor = Color(0xFFD68F0C);
   static const Color lightBlueColor = Color(0xff6F7D8C);
   static const Color babyBlue = Color(0xFFC8DDF8);
   static const Color lightGrey = Color(0xFFF7F8FA);
-  static const Color greenColor = Color(0xFF1DA34D);
+  static const Color brownColor = Color(0xFF4B3425);
   static const Color blueColor = Color(0xFF0829FA);
 
 

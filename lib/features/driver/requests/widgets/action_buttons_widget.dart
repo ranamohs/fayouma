@@ -47,7 +47,7 @@ class ActionButtons extends StatelessWidget {
                   ? null
                   : () => context.read<RequestCubit>().confirmBooking(request.bookingId),
               style: ElevatedButton.styleFrom(
-                backgroundColor: AppColors.greenColor,
+                backgroundColor: AppColors.primaryColor,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12.r)),
                 elevation: 0,
                 disabledBackgroundColor: Colors.grey[300],

@@ -30,7 +30,7 @@ class _ClientAllTripsViewState extends State<ClientAllTripsView> {
 
   Color _getStatusColor(String filter, AppLocalizations language) {
     if (filter == language.pending) return Colors.orange;
-    if (filter == language.confirmed) return AppColors.greenColor;
+    if (filter == language.confirmed) return AppColors.primaryColor;
     if (filter == language.cancelled) return Colors.red;
     return AppColors.primaryColor;
   }
@@ -60,7 +60,7 @@ class _ClientAllTripsViewState extends State<ClientAllTripsView> {
         listener: (context, state) {
           if (state is ClientCancelBookingSuccess) {
             ScaffoldMessenger.of(context).showSnackBar(
-              SnackBar(content: Text(state.message), backgroundColor: AppColors.greenColor),
+              SnackBar(content: Text(state.message), backgroundColor: AppColors.primaryColor),
             );
           } else if (state is ClientCancelBookingError) {
             ScaffoldMessenger.of(context).showSnackBar(

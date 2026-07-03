@@ -150,6 +150,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sign_up => 'Sign Up';
 
   @override
+  String get create_your_account => 'Create Your Account';
+
+  @override
+  String get join_sanctuary => 'Join our sanctuary of sustainable luxury.';
+
+  @override
   String get enter_otp => 'Enter Your OTP';
 
   @override
@@ -497,7 +503,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get my_earnings => 'My Earnings';
 
   @override
-  String get boarding_title1 => 'Explore Fayoum\'s|Hidden Wonders';
+  String get boarding_title1 => 'Get the car to your door';
 
   @override
   String get boarding_desc1 => 'Discover breathtaking waterfalls, lakes, and landscapes waiting for you.';

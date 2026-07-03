@@ -377,6 +377,18 @@ abstract class AppLocalizations {
   /// **'Sign Up'**
   String get sign_up;
 
+  /// No description provided for @create_your_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Create Your Account'**
+  String get create_your_account;
+
+  /// No description provided for @join_sanctuary.
+  ///
+  /// In en, this message translates to:
+  /// **'Join our sanctuary of sustainable luxury.'**
+  String get join_sanctuary;
+
   /// No description provided for @enter_otp.
   ///
   /// In en, this message translates to:
@@ -1070,37 +1082,37 @@ abstract class AppLocalizations {
   /// No description provided for @boarding_title1.
   ///
   /// In en, this message translates to:
-  /// **'Explore Fayoum\'s|Hidden Wonders'**
+  /// **'Get the car to your door'**
   String get boarding_title1;
 
   /// No description provided for @boarding_desc1.
   ///
   /// In en, this message translates to:
-  /// **'Discover breathtaking waterfalls, lakes, and landscapes waiting for you.'**
+  /// **'Book your ride in just a few taps and arrive without any hassle.'**
   String get boarding_desc1;
 
   /// No description provided for @boarding_title2.
   ///
   /// In en, this message translates to:
-  /// **'Adventure|Awaits'**
+  /// **'Track your ride live'**
   String get boarding_title2;
 
   /// No description provided for @boarding_desc2.
   ///
   /// In en, this message translates to:
-  /// **'Experience desert safaris, camping, sandboarding, and unforgettable moments.'**
+  /// **'Stay updated with your driver location and trip details in real time'**
   String get boarding_desc2;
 
   /// No description provided for @boarding_title3.
   ///
   /// In en, this message translates to:
-  /// **'Discover|History & Culture'**
+  /// **'Pay your way anytime'**
   String get boarding_title3;
 
   /// No description provided for @boarding_desc3.
   ///
   /// In en, this message translates to:
-  /// **'Explore ancient landmarks, local crafts, and authentic Fayoum traditions.'**
+  /// **'Enjoy flexible payment options with a smooth and secure experience.'**
   String get boarding_desc3;
 
   /// No description provided for @start_exploring.
@@ -1112,7 +1124,7 @@ abstract class AppLocalizations {
   /// No description provided for @skip.
   ///
   /// In en, this message translates to:
-  /// **'Skip'**
+  /// **'SKIP'**
   String get skip;
 
   /// No description provided for @next.

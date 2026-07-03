@@ -32,7 +32,7 @@ class _AllTripsViewState extends State<AllTripsView> {
 
   Color _getStatusColor(String filter, AppLocalizations language) {
     if (filter == language.pending) return Colors.orange;
-    if (filter == language.confirmed) return AppColors.greenColor;
+    if (filter == language.confirmed) return AppColors.primaryColor;
     if (filter == language.cancelled) return Colors.red;
     return AppColors.primaryColor;
   }
@@ -195,7 +195,7 @@ class _ModernTripCard extends StatelessWidget {
     Color statusColor;
     switch (trip.status.toLowerCase()) {
       case 'confirmed':
-        statusColor = AppColors.greenColor;
+        statusColor = AppColors.primaryColor;
         break;
       case 'pending':
         statusColor = Colors.orange;

@@ -21,7 +21,7 @@ class ClientTripItemCard extends StatelessWidget {
 
     switch (trip.status.toLowerCase()) {
       case 'confirmed':
-        statusColor = AppColors.greenColor;
+        statusColor = AppColors.primaryColor;
         statusText = language.confirmed;
         break;
       case 'pending':

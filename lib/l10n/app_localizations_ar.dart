@@ -150,6 +150,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get sign_up => 'إنشاء حساب';
 
   @override
+  String get create_your_account => 'أنشئ حسابك';
+
+  @override
+  String get join_sanctuary => 'انضم إلى ملاذنا المتميز بالرفاهية المستدامة.';
+
+  @override
   String get enter_otp => 'أدخل كود التحقق';
 
   @override

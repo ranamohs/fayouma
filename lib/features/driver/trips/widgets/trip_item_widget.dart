@@ -21,7 +21,7 @@ class TripItem extends StatelessWidget {
     Color statusColor;
     switch (trip.status.toLowerCase()) {
       case 'completed':
-        statusColor = AppColors.greenColor;
+        statusColor = AppColors.primaryColor;
         break;
       case 'pending':
         statusColor = Colors.orange;
@@ -30,7 +30,7 @@ class TripItem extends StatelessWidget {
         statusColor = Colors.red;
         break;
       default:
-        statusColor = AppColors.greenColor;
+        statusColor = AppColors.primaryColor;
     }
 
     return GestureDetector(

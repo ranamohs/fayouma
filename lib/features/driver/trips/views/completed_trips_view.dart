@@ -168,12 +168,12 @@ class _CompletedTripCard extends StatelessWidget {
                     Container(
                       padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                       decoration: BoxDecoration(
-                        color: AppColors.greenColor.withOpacity(0.1),
+                        color: AppColors.primaryColor.withOpacity(0.1),
                         borderRadius: BorderRadius.circular(20.r),
                       ),
                       child: Text(
                         language.completed,
-                        style: AppStyles.styleMedium12(context).copyWith(color: AppColors.greenColor),
+                        style: AppStyles.styleMedium12(context).copyWith(color: AppColors.primaryColor),
                       ),
                     ),
                   ],

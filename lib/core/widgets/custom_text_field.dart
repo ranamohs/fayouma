@@ -23,6 +23,7 @@ class CustomTextField extends StatelessWidget {
   final Iterable<String>? autofillHints;
   final bool readOnly;
   final VoidCallback? onTap;
+  final Color? fillColor;
 // Dynamic input filter for digits only
 
   const CustomTextField({
@@ -48,6 +49,7 @@ class CustomTextField extends StatelessWidget {
     this.autofillHints,
     this.readOnly = false,
     this.onTap,
+    this.fillColor,
   });
 
   @override
@@ -83,7 +85,7 @@ class CustomTextField extends StatelessWidget {
         onFieldSubmitted: onFieldSubmitted,
         inputFormatters: inputFormatters,
         decoration: InputDecoration(
-          fillColor: Colors.white,
+          fillColor: fillColor ?? Colors.white,
           filled: true,
           hintText: hintText,
           suffixIcon: suffixIcon,

@@ -32,7 +32,7 @@ class ClientRequestCard extends StatelessWidget {
     String statusText;
     switch (booking.status.toLowerCase()) {
       case 'confirmed':
-        statusColor = AppColors.greenColor;
+        statusColor = AppColors.primaryColor;
         statusText = language.confirmed;
         break;
       case 'pending':
@@ -56,7 +56,7 @@ class ClientRequestCard extends StatelessWidget {
     String tripStatusText;
     switch (booking.trip?.status.toLowerCase()) {
       case 'confirmed':
-        tripStatusColor = AppColors.greenColor;
+        tripStatusColor = AppColors.primaryColor;
         tripStatusText = language.confirmed;
         break;
       case 'pending':
