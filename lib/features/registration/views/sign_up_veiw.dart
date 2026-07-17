@@ -10,7 +10,6 @@ import 'package:fayouma/core/states/success_dialog.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:image_picker/image_picker.dart';
 import 'package:fayouma/features/registration/data/country_model.dart';
 import '../../../core/widgets/custom_text_field.dart';
 import '../cubit/auth_cubit.dart';
@@ -25,26 +24,17 @@ class SignUpView extends StatefulWidget {
 class _SignUpViewState extends State<SignUpView> {
   @override
   Widget build(BuildContext context) {
-    final args = ModalRoute.of(context)?.settings.arguments;
-
-    final String role = args == 'driver' || args == 'user'
-        ? args as String
-        : 'user';
-
     return BlocProvider(
       create: (context) =>
           AuthCubit(getIt.get<IFirebaseAuth>(), getIt.get<IFirebaseStore>()),
-      child: SignUpViewBody(role: role),
+      child: const SignUpViewBody(),
     );
   }
 }
 
 class SignUpViewBody extends StatefulWidget {
-  final String role;
-
   const SignUpViewBody({
     super.key,
-    required this.role,
   });
 
   @override
@@ -54,22 +44,10 @@ class SignUpViewBody extends StatefulWidget {
 class _SignUpViewBodyState extends State<SignUpViewBody> {
   final TextEditingController fullNameController = TextEditingController();
   final TextEditingController emailController = TextEditingController();
-  bool _isPickingImage = false;
   final TextEditingController phoneController = TextEditingController();
   final TextEditingController passwordController = TextEditingController();
   final TextEditingController confirmPasswordController =
   TextEditingController();
-
-  final TextEditingController drivingLicenseController =
-  TextEditingController();
-  final TextEditingController carLicenseController = TextEditingController();
-  final TextEditingController personalCardController = TextEditingController();
-  final TextEditingController carPhotoController = TextEditingController();
-
-  String? drivingLicensePath;
-  String? carLicensePath;
-  String? personalCardPath;
-  String? carPhotoPath;
 
   CountryModel selectedCountry = countries[0];
 
@@ -80,7 +58,6 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
 
   @override
   Widget build(BuildContext context) {
-    final bool isDriver = widget.role == 'driver';
     final language = AppLocalizations.of(context)!;
 
     return Scaffold(
@@ -112,17 +89,10 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
                       ),
                     ),
                     onClose: () {
-                      if (widget.role == 'driver') {
-                        NavigationHelper.navigateTo(
-                          AppRoute.LOGIN,
-                          clean: true,
-                        );
-                      } else {
-                        NavigationHelper.navigateTo(
-                          AppRoute.BOTTOM_NAV_BAR,
-                          clean: true,
-                        );
-                      }
+                      NavigationHelper.navigateTo(
+                        AppRoute.BOTTOM_NAV_BAR,
+                        clean: true,
+                      );
                     },
                   );
                 } else if (state is AuthError) {
@@ -132,16 +102,6 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
               builder: (context, state) {
                 return Column(
                   children: [
-                    // Padding(
-                    //   padding: EdgeInsets.symmetric(horizontal: 16.w,),
-                    //   child: Align(
-                    //     alignment: AlignmentDirectional.centerStart,
-                    //     child: IconButton(
-                    //       icon: Icon(Icons.arrow_back, color: AppColors.primaryColor, size: 28.sp),
-                    //       onPressed: () => Navigator.pop(context),
-                    //     ),
-                    //   ),
-                    // ),
                     Expanded(
                       child: SingleChildScrollView(
                         child: Column(
@@ -432,11 +392,6 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
         email: email,
         password: password,
         phone: phone,
-        type: widget.role,
-        carImg: carPhotoPath,
-        carLicense: carLicensePath,
-        drivingLicense: drivingLicensePath,
-        personalCard: personalCardPath,
       );
     }
   }
@@ -448,10 +403,6 @@ class _SignUpViewBodyState extends State<SignUpViewBody> {
     phoneController.dispose();
     passwordController.dispose();
     confirmPasswordController.dispose();
-    drivingLicenseController.dispose();
-    carLicenseController.dispose();
-    personalCardController.dispose();
-    carPhotoController.dispose();
     super.dispose();
   }
 }

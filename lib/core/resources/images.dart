@@ -37,6 +37,8 @@ class Pngs {
 
   final String splashImage = "assets/png/splash_bg.png";
 
+  final String homeBg = "assets/png/home_bg.png";
+
 
 
 }

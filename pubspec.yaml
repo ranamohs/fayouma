@@ -114,7 +114,6 @@ flutter:
   assets:
     - assets/svg/
     - assets/png/
-    - assets/json/service_account.json
 
 
 

@@ -120,20 +120,20 @@ class _LoginViewBodyState extends State<LoginViewBody> {
                                       ),
                                     ),
 
-                                    Align(
-                                      alignment: AlignmentDirectional.centerEnd,
-                                      child: TextButton(
-                                        onPressed: () => NavigationHelper.navigateTo(AppRoute.FORGET_PASSWORD),
-                                        child: Text(
-                                          language.forgot_password_question,
-                                          style: TextStyle(
-                                            color: AppColors.primaryColor,
-                                            fontSize: 14.sp,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                    ),
+                                    // Align(
+                                    //   alignment: AlignmentDirectional.centerEnd,
+                                    //   child: TextButton(
+                                    //     onPressed: () => NavigationHelper.navigateTo(AppRoute.FORGET_PASSWORD),
+                                    //     child: Text(
+                                    //       language.forgot_password_question,
+                                    //       style: TextStyle(
+                                    //         color: AppColors.primaryColor,
+                                    //         fontSize: 14.sp,
+                                    //         fontWeight: FontWeight.bold,
+                                    //       ),
+                                    //     ),
+                                    //   ),
+                                    // ),
 
                                     SizedBox(height: 40.h),
 

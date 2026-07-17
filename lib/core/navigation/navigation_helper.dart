@@ -157,77 +157,12 @@ class NavigationHelper {
           builder: (_) => const OnBoardingView(),
         );
 
-      case AppRoute.PASSENGER_REQUESTS:
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => const PassengerRequestsView(),
-        );
 
-      case AppRoute.ALL_TRIPS:
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => BlocProvider(
-            create: (context) => TripCubit(),
-            child: const AllTripsView(),
-          ),
-        );
 
-      case AppRoute.TRIP_DETAILS:
-        final args = settings.arguments;
-        int tripId;
-        int? bookingId;
-        if (args is int) {
-          tripId = args;
-        } else if (args is Map<String, dynamic>) {
-          tripId = args['tripId'];
-          bookingId = args['bookingId'];
-        } else {
-          tripId = 0;
-        }
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => BlocProvider(
-            create: (context) => TripCubit(),
-            child: TripDetailsView(tripId: tripId, bookingId: bookingId),
-          ),
-        );
 
-      case AppRoute.CREATE_TRIP:
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => BlocProvider(
-            create: (context) => TripCubit(),
-            child: const CreateTripView(),
-          ),
-        );
 
-      case AppRoute.ACTIVE_TRIP:
-        final tripId = settings.arguments as int;
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => BlocProvider(
-            create: (context) => TripCubit(),
-            child: ActiveTripView(tripId: tripId),
-          ),
-        );
 
-      case AppRoute.MY_RIDES:
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => BlocProvider(
-            create: (context) => TripCubit(),
-            child: const CompletedTripsView(),
-          ),
-        );
 
-      case AppRoute.MY_EARNINGS:
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => BlocProvider(
-            create: (context) => EarningsCubit(),
-            child: const EarningsView(),
-          ),
-        );
 
       case AppRoute.EDIT_PROFILE:
         return MaterialPageRoute(
@@ -272,96 +207,10 @@ class NavigationHelper {
           ),
         );
 
-      case AppRoute.ALL_TRIP_SETTINGS:
-        final settingsList = settings.arguments as List<TripSettingModel>;
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => AllTripSettingsView(settings: settingsList),
-        );
 
-      case AppRoute.CLIENT_TRIP_SETTINGS_DETAILS:
-        final args = settings.arguments as Map<String, dynamic>;
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => ClientTripSettingsDetailsView(
-            settingId: args['settingId'],
-            title: args['title'],
-          ),
-        );
 
-      case AppRoute.CLIENT_TRIP_DETAILS:
-        final args = settings.arguments;
-        int tripId;
-        int? bookingId;
-        if (args is int) {
-          tripId = args;
-        } else if (args is Map<String, dynamic>) {
-          tripId = args['tripId'];
-          bookingId = args['bookingId'];
-        } else {
-          tripId = 0;
-        }
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => ClientTripDetailsView(tripId: tripId, bookingId: bookingId),
-        );
 
-      case AppRoute.ALL_LIVE_TRIPS:
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => const AllAnotherTripsView(),
-        );
 
-      case AppRoute.ALL_DISCOUNTED_TRIPS:
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => const AllDiscountedTripsView(),
-        );
-
-      case AppRoute.CLIENT_BOOKING_DETAILS:
-        final bookingId = settings.arguments as int;
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => BlocProvider(
-            create: (context) => ClientTripCubit(),
-            child: ClientBookingDetailsView(bookingId: bookingId),
-          ),
-        );
-
-      case AppRoute.SEARCH_TRIPS:
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => const ClientSearchView(),
-        );
-
-      case AppRoute.SEARCH_RESULTS:
-        final args = settings.arguments as Map<String, dynamic>;
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => BlocProvider(
-            create: (context) => ClientTripCubit(),
-            child: ClientSearchResultsView(
-              departureTime: args['departure_time'],
-              latitude: args['latitude'],
-              longitude: args['longitude'],
-              address: args['address'],
-              seats: args['seats'],
-            ),
-          ),
-        );
-
-      case AppRoute.CLIENT_ACTIVE_TRIP:
-        final tripId = settings.arguments is int
-            ? settings.arguments as int
-            : int.tryParse(settings.arguments.toString()) ?? 0;
-
-        return MaterialPageRoute(
-          settings: settings,
-          builder: (_) => BlocProvider(
-            create: (context) => ClientTripCubit(),
-            child: ClientActiveTripView(tripId: tripId),
-          ),
-        );
 
       case AppRoute.TALKER:
         return MaterialPageRoute(

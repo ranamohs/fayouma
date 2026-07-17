@@ -15,7 +15,7 @@ class RegisterResponse {
     return RegisterResponse(
       status: json['status'],
       message: Message.fromJson(json['message']),
-      token: json['token'],
+      token: json['token'] ?? '',
       user: UserData.fromJson(json['user']),
     );
   }
@@ -29,8 +29,8 @@ class Message {
 
   factory Message.fromJson(Map<String, dynamic> json) {
     return Message(
-      ar: json['ar'],
-      en: json['en'],
+      ar: json['ar'] ?? '',
+      en: json['en'] ?? '',
     );
   }
 }
@@ -44,14 +44,8 @@ class UserData {
   final String? address;
   final String? latitude;
   final String? longitude;
-  final String accountType;
-  final bool isActive;
-  final String? carImg;
-  final String? personalCard;
-  final String? carLicense;
-  final String? drivingLicense;
-  final num averageRating;
-  final int ratingsCount;
+  final String? pushNotificationsToken;
+  final String? accountType;
 
   UserData({
     required this.id,
@@ -62,36 +56,22 @@ class UserData {
     this.address,
     this.latitude,
     this.longitude,
-    required this.accountType,
-    required this.isActive,
-    this.carImg,
-    this.personalCard,
-    this.carLicense,
-    this.drivingLicense,
-    required this.averageRating,
-    required this.ratingsCount,
+    this.pushNotificationsToken,
+    this.accountType,
   });
 
   factory UserData.fromJson(Map<String, dynamic> json) {
     return UserData(
       id: json['id'],
-      name: json['name'],
+      name: json['name'] ?? '',
       avatar: json['avatar'],
-      email: json['email'],
-      phone: json['phone'],
+      email: json['email'] ?? '',
+      phone: json['phone'] ?? '',
       address: json['address'],
       latitude: json['latitude']?.toString(),
       longitude: json['longitude']?.toString(),
+      pushNotificationsToken: json['push_notifications_token'],
       accountType: json['account_type'],
-      isActive: json['is_active'] is int
-          ? json['is_active'] == 1
-          : json['is_active'] ?? false,
-      carImg: json['car_img'],
-      personalCard: json['personal_card'],
-      carLicense: json['car_license'],
-      drivingLicense: json['driving_license'],
-      averageRating: json['average_rating'],
-      ratingsCount: json['ratings_count'],
     );
   }
 }

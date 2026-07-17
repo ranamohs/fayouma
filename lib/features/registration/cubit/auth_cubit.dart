@@ -82,32 +82,12 @@ class AuthCubit extends Cubit<AuthState> {
           loginResponse.user.avatar ?? '',
         );
 
-        await Caching.instance?.secureWrite(
-          CachingKey.CAR_IMG,
-          loginResponse.user.carImg ?? '',
-        );
-
-        await Caching.instance?.secureWrite(
-          CachingKey.CAR_LICENSE,
-          loginResponse.user.carLicense ?? '',
-        );
-
-        await Caching.instance?.secureWrite(
-          CachingKey.DRIVING_LICENSE,
-          loginResponse.user.drivingLicense ?? '',
-        );
-
-        await Caching.instance?.secureWrite(
-          CachingKey.PERSONAL_CARD,
-          loginResponse.user.personalCard ?? '',
-        );
-
         try {
           await FirebaseUserManager.instance
               .saveCurrentUser(
             userId: userId,
             name: loginResponse.user.name,
-            type: loginResponse.user.accountType,
+            type: loginResponse.user.accountType ?? '',
             email: loginResponse.user.email,
             phone: loginResponse.user.phone,
             avatar: loginResponse.user.avatar,
@@ -208,65 +188,21 @@ class AuthCubit extends Cubit<AuthState> {
     required String email,
     required String password,
     required String phone,
-    required String type,
-    String? carImg,
-    String? carLicense,
-    String? drivingLicense,
-    String? personalCard,
   }) async {
     emit(AuthLoading());
 
     try {
-      final FormData formData = FormData.fromMap({
+      final Map<String, dynamic> data = {
         "name": name,
         "email": email,
         "password": password,
         "password_confirmation": password,
         "phone": phone,
-        "type": type,
-      });
-
-      if (type == 'driver') {
-        if (carImg != null) {
-          formData.files.add(
-            MapEntry(
-              "car_img",
-              await MultipartFile.fromFile(carImg),
-            ),
-          );
-        }
-
-        if (carLicense != null) {
-          formData.files.add(
-            MapEntry(
-              "car_license",
-              await MultipartFile.fromFile(carLicense),
-            ),
-          );
-        }
-
-        if (drivingLicense != null) {
-          formData.files.add(
-            MapEntry(
-              "driving_license",
-              await MultipartFile.fromFile(drivingLicense),
-            ),
-          );
-        }
-
-        if (personalCard != null) {
-          formData.files.add(
-            MapEntry(
-              "personal_card",
-              await MultipartFile.fromFile(personalCard),
-            ),
-          );
-        }
-      }
+      };
 
       final response = await NetworkHelper.instance.post(
         endPoint: EndPoints.REGISTER,
-        data: formData,
+        data: data,
         withToken: false,
       );
 
@@ -281,12 +217,10 @@ class AuthCubit extends Cubit<AuthState> {
           registerResponse.token,
         );
 
-        if (type != 'driver') {
-          Caching.instance?.writeData(
-            CachingKey.IS_LOGIN,
-            true,
-          );
-        }
+        Caching.instance?.writeData(
+          CachingKey.IS_LOGIN,
+          true,
+        );
 
         Caching.instance?.writeData(
           CachingKey.USER_TYPE,
@@ -318,32 +252,12 @@ class AuthCubit extends Cubit<AuthState> {
           registerResponse.user.avatar ?? '',
         );
 
-        await Caching.instance?.secureWrite(
-          CachingKey.CAR_IMG,
-          registerResponse.user.carImg ?? '',
-        );
-
-        await Caching.instance?.secureWrite(
-          CachingKey.CAR_LICENSE,
-          registerResponse.user.carLicense ?? '',
-        );
-
-        await Caching.instance?.secureWrite(
-          CachingKey.DRIVING_LICENSE,
-          registerResponse.user.drivingLicense ?? '',
-        );
-
-        await Caching.instance?.secureWrite(
-          CachingKey.PERSONAL_CARD,
-          registerResponse.user.personalCard ?? '',
-        );
-
         try {
           await FirebaseUserManager.instance
               .saveCurrentUser(
             userId: userId,
             name: registerResponse.user.name,
-            type: registerResponse.user.accountType,
+            type: registerResponse.user.accountType ?? '',
             email: registerResponse.user.email,
             phone: registerResponse.user.phone,
             avatar: registerResponse.user.avatar,
