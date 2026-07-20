@@ -4,9 +4,9 @@ import 'package:fayouma/app/config/config.dart';
 import 'package:fayouma/core/caching/caching.dart';
 import 'package:fayouma/core/firebase/firebase.dart';
 import 'package:fayouma/core/logger/talker.dart';
-import 'package:fayouma/core/manager/biometric/biometric_manager.dart';
 import 'package:fayouma/core/navigation/navigation.dart';
 import 'package:fayouma/core/resources/strings.dart';
+import 'package:fayouma/core/resources/images.dart';
 import 'package:fayouma/features/bottom_nav_bar/widgets/bottom_nav_bars.dart';
 import 'package:fayouma/features/bottom_nav_bar/widgets/bottom_nav_views.dart';
 import 'package:flutter/material.dart';
@@ -32,22 +32,6 @@ class BottomNavBarViewState extends State<BottomNavBarView> {
   void initState() {
     super.initState();
     _checkForUpdate();
-    // if (isUser) {
-    //   BiometricManager().isDeviceSupported().then((isSupported) {
-    //     if (isSupported) {
-    //       print("object");
-    //       print("=========================================");
-    //       BiometricManager().authenticate(biometricOnly: true).then((result) {
-    //         print("biometric result: $result");
-    //         if (!result) {
-    //           NavigationHelper.navigateTo(AppRoute.LOGIN);
-    //           Caching.instance?.clearSecrets();
-    //           Caching.instance?.clear();
-    //         }
-    //       });
-    //     }
-    //   });
-    // }
     if (isUser) {
       FirebaseAuthService().getCurrentUser().then((user) async {
         if (user != null) {
@@ -102,16 +86,30 @@ class BottomNavBarViewState extends State<BottomNavBarView> {
           languageCode: 'ar',
           messages: UpgraderMessages(code: 'ar'),
           minAppVersion: Config.APP_VERSION),
-      child: _buildNavBar(context),
+      child: _buildNavBarWithBg(context),
     )
-        : _buildNavBar(context);
+        : _buildNavBarWithBg(context);
+  }
+
+  Widget _buildNavBarWithBg(BuildContext context) {
+    return Container(
+      decoration: BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(AppImages.pngs.homeBg),
+          fit: BoxFit.cover,
+        ),
+      ),
+      child: _buildNavBar(context),
+    );
   }
 
   Widget _buildNavBar(BuildContext context) {
     return BlocProvider(
       create: (context) => NavigationCubit(),
       child: Scaffold(
+        backgroundColor: Colors.transparent,
         body: SafeArea(
+          bottom: false,
           child: BlocBuilder<NavigationCubit, int>(
             builder: (context, currentIndex) {
               return isUser

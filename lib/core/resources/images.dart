@@ -28,7 +28,7 @@ class Svgs {
 
 class Pngs {
   final String logo = "assets/png/logo.png";
-  final String logoImage = "assets/png/logo.png";
+
 
   final String boarding1 = "assets/png/boarding1.png";
   final String boarding2 = "assets/png/boarding2.png";
@@ -38,6 +38,8 @@ class Pngs {
   final String splashImage = "assets/png/splash_bg.png";
 
   final String homeBg = "assets/png/home_bg.png";
+
+  final String logo_only = "assets/png/logo_only.png";
 
 
 

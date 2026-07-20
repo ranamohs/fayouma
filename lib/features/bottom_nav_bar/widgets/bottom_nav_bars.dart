@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fayouma/features/chat/data/repo/chat_repository.dart';
-import 'package:fayouma/l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:iconsax_plus/iconsax_plus.dart';
 
 import '../../../core/caching/caching.dart';
 import '../../../core/resources/app_colors.dart';
@@ -19,23 +17,44 @@ class UnAuthorizedBottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BottomNavigationBar(
-      currentIndex: currentIndex,
-      type: BottomNavigationBarType.fixed,
-      selectedItemColor: Colors.black,
-      unselectedItemColor: Colors.grey,
-      showUnselectedLabels: true,
-      onTap: (index) => context.read<NavigationCubit>().updateIndex(index),
-      items: const [
-        BottomNavigationBarItem(
-          icon: Icon(IconsaxPlusBold.home),
-          label: 'Home',
+    final bool isAr = Caching.instance?.readString(CachingKey.LANGUAGE) == 'ar';
+    return Container(
+      color: Colors.transparent,
+      height: 90.h,
+      alignment: Alignment.center,
+      child: BottomNavigationBar(
+        currentIndex: currentIndex,
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: Colors.transparent,
+        elevation: 0,
+        selectedItemColor: AppColors.secondaryColor,
+        unselectedItemColor: Colors.white70,
+        selectedFontSize: 11.sp,
+        unselectedFontSize: 11.sp,
+        selectedLabelStyle: TextStyle(
+          fontWeight: FontWeight.bold,
+          fontSize: 11.sp,
+          color: AppColors.secondaryColor,
+          fontFamily: 'Cairo',
         ),
-        BottomNavigationBarItem(
-          icon: Icon(IconsaxPlusLinear.message),
-          label: 'Contact Us',
+        unselectedLabelStyle: TextStyle(
+          fontWeight: FontWeight.normal,
+          fontSize: 11.sp,
+          color: Colors.white70,
+          fontFamily: 'Cairo',
         ),
-      ],
+        onTap: (index) => context.read<NavigationCubit>().updateIndex(index),
+        items: [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.home_rounded, size: 24.sp),
+            label: isAr ? 'الرئيسية' : 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.contact_support_rounded, size: 24.sp),
+            label: isAr ? 'اتصل بنا' : 'Contact Us',
+          ),
+        ],
+      ),
     );
   }
 }
@@ -60,7 +79,6 @@ class _AuthorizedBottomNavBarState extends State<AuthorizedBottomNavBar> {
   bool isLoadingUser = true;
 
   bool get isClient => currentUserType == 'user';
-
   bool get isDriver => currentUserType == 'driver' || currentUserType == 'admin';
 
   @override
@@ -72,7 +90,6 @@ class _AuthorizedBottomNavBarState extends State<AuthorizedBottomNavBar> {
   Future<void> _loadCurrentUser() async {
     currentUserId =
         await Caching.instance!.readSecret(CachingKey.USER_ID) ?? '';
-
     currentUserType =
         Caching.instance!.readString(CachingKey.USER_TYPE);
 
@@ -83,112 +100,72 @@ class _AuthorizedBottomNavBarState extends State<AuthorizedBottomNavBar> {
     }
   }
 
-  Widget _chatIconWithBadge({
-    required IconData icon,
-    required bool selected,
-  }) {
-    if (isLoadingUser || currentUserId.isEmpty) {
-      return Icon(icon);
-    }
-
-    return StreamBuilder<int>(
-      stream: chatRepo.getUnreadChatsCount(
-        currentUserId: currentUserId,
-        isDriver: isDriver,
-      ),
-      builder: (context, snapshot) {
-        final unreadCount = snapshot.data ?? 0;
-
-        return Stack(
-          clipBehavior: Clip.none,
-          children: [
-            Icon(icon),
-            if (unreadCount > 0)
-              Positioned(
-                top: -7,
-                right: -9,
-                child: Container(
-                  padding: EdgeInsets.symmetric(
-                    horizontal: unreadCount > 9 ? 5.w : 4.w,
-                    vertical: 2.h,
-                  ),
-                  decoration: const BoxDecoration(
-                    color: Colors.red,
-                    shape: BoxShape.circle,
-                  ),
-                  constraints: BoxConstraints(
-                    minWidth: 16.w,
-                    minHeight: 16.w,
-                  ),
-                  child: Center(
-                    child: Text(
-                      unreadCount > 99 ? '99+' : unreadCount.toString(),
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 9.sp,
-                        fontWeight: FontWeight.bold,
-                        height: 1,
-                      ),
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
+    final bool isAr = Caching.instance?.readString(CachingKey.LANGUAGE) == 'ar';
+
     return Container(
-      decoration: BoxDecoration(
-        color: Colors.white,
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.1),
-            blurRadius: 10,
-            offset: const Offset(0, -2),
-          ),
-        ],
-      ),
+      color: Colors.transparent,
+      height: 95.h,
+      alignment: Alignment.bottomCenter,
+      padding: EdgeInsets.only(bottom: 8.h),
       child: BottomNavigationBar(
         currentIndex: widget.currentIndex,
         type: BottomNavigationBarType.fixed,
-        backgroundColor: Colors.white,
+        backgroundColor: Colors.transparent,
         elevation: 0,
-        selectedItemColor: Colors.black,
-        unselectedItemColor: AppColors.primaryColor,
+        selectedItemColor: AppColors.secondaryColor,
+        unselectedItemColor: Colors.white70,
+        selectedFontSize: 10.sp,
+        unselectedFontSize: 10.sp,
         selectedLabelStyle: TextStyle(
           fontWeight: FontWeight.bold,
-          fontSize: 12.sp,
+          fontSize: 10.sp,
+          color: AppColors.secondaryColor,
+          fontFamily: 'Cairo',
         ),
         unselectedLabelStyle: TextStyle(
           fontWeight: FontWeight.normal,
-          fontSize: 12.sp,
+          fontSize: 10.sp,
+          color: Colors.white70,
+          fontFamily: 'Cairo',
         ),
         onTap: (index) => context.read<NavigationCubit>().updateIndex(index),
         items: [
           BottomNavigationBarItem(
-            icon: const Icon(Icons.home_outlined),
-            label: AppLocalizations.of(context)!.home,
-          ),
-          BottomNavigationBarItem(
-            icon: const Icon(IconsaxPlusLinear.location),
-            label: isClient
-                ? "my_Bookings"
-                : AppLocalizations.of(context)!.my_rides,
-          ),
-          BottomNavigationBarItem(
-            icon: _chatIconWithBadge(
-              icon: IconsaxPlusLinear.messages_2,
-              selected: widget.currentIndex == 2,
+            icon: Icon(
+              widget.currentIndex == 0 ? Icons.home_rounded : Icons.home_outlined,
+              size: 24.sp,
             ),
-            label: AppLocalizations.of(context)!.chat,
+            label: isAr ? 'الرئيسية' : 'Home',
           ),
           BottomNavigationBarItem(
-            icon: const Icon(IconsaxPlusLinear.profile),
-            label: AppLocalizations.of(context)!.account,
+            icon: Icon(
+              widget.currentIndex == 1 ? Icons.explore_rounded : Icons.explore_outlined,
+              size: 24.sp,
+            ),
+            label: isAr ? 'استكشف' : 'Explore',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              widget.currentIndex == 2 ? Icons.calendar_month_rounded : Icons.calendar_month_outlined,
+              size: 24.sp,
+            ),
+            label: isAr ? 'المخطط' : 'Planner',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              widget.currentIndex == 3 ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+              size: 24.sp,
+            ),
+            label: isAr ? 'المفضلة' : 'Favorites',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(
+              widget.currentIndex == 4 ? Icons.person_rounded : Icons.person_outline_rounded,
+              size: 24.sp,
+            ),
+            label: isAr ? 'الملف الشخصي' : 'Profile',
           ),
         ],
       ),
