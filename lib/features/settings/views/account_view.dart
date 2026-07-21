@@ -68,7 +68,6 @@ class _SettingsViewState extends State<AccountView> with RouteAware {
   @override
   Widget build(BuildContext context) {
     final language = AppLocalizations.of(context)!;
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
 
     return BlocProvider(
       create: (context) =>
@@ -170,7 +169,7 @@ class _SettingsViewState extends State<AccountView> with RouteAware {
                                     await NavigationHelper.navigateTo(AppRoute.EDIT_PROFILE);
                                     init();
                                   },
-                                  isAr: isAr,
+
                                 ),
                                 if (userType != 'user')
                                   _buildSettingsItem(
@@ -181,8 +180,15 @@ class _SettingsViewState extends State<AccountView> with RouteAware {
                                     onTap: () {
                                       NavigationHelper.navigateTo(AppRoute.MY_CAR);
                                     },
-                                    isAr: isAr,
+
                                   ),
+
+                                _buildSettingsItem(
+                                  context,
+                                 icon:  IconsaxPlusLinear.logout,
+                                 title:  language.logout,
+                                  onTap: () => context.read<AuthCubit>().signOut(),
+                                ),
                                 _buildSettingsItem(
                                   context,
                                   icon: IconsaxPlusLinear.trash,
@@ -193,7 +199,7 @@ class _SettingsViewState extends State<AccountView> with RouteAware {
                                     // TODO: Show delete account confirmation
                                     context.read<AuthCubit>().signOut();
                                   },
-                                  isAr: isAr,
+
                                 ),
                               ],
                             ],
@@ -220,7 +226,6 @@ class _SettingsViewState extends State<AccountView> with RouteAware {
         required VoidCallback onTap,
         Color? titleColor,
         Color? iconColor,
-        required bool isAr,
       }) {
     return Padding(
       padding: EdgeInsets.only(bottom: 16.h),

@@ -47,9 +47,9 @@ class HomeRecommended extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Recommended For You",
+                "Famous places",
                 style: AppStyles.styleBold14(context).copyWith(
-                  color: Colors.black,
+                  color: AppColors.primaryColor,
                   fontSize: 16.sp,
                 ),
               ),

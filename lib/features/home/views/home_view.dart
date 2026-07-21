@@ -6,11 +6,12 @@ import '../../../../core/resources/images.dart';
 import '../../../../core/states/banner_shimmer_loading.dart';
 import '../../banners/cubit/banner_cubit.dart';
 import '../../banners/cubit/banner_state.dart';
+import '../../banners/data/banner_model.dart';
 import '../cubit/home_cubit/home_cubit.dart';
 import '../widget/home_drawer.dart';
 import '../widget/home_app_bar.dart';
 import '../widget/home_search_bar.dart';
-import '../widget/home_featured_banner.dart';
+import '../widget/home_banner_section.dart';
 import '../widget/home_categories.dart';
 import '../widget/home_stats_card.dart';
 import '../widget/home_recommended.dart';
@@ -67,19 +68,22 @@ class _HomeViewState extends State<HomeView> {
                             if (state is BannerLoading) {
                               return const BannerShimmerLoading();
                             }
-                            final banners = state is BannerLoaded ? state.banners : [];
-                            return HomeFeaturedBanner(banners: banners);
+                            final banners = state is BannerLoaded ? state.banners : <BannerModel>[];
+                            return HomeBannerSection(banners: banners);
                           },
                         ),
                       ),
 
                       const SliverToBoxAdapter(child: HomeCategories()),
 
-                      const SliverToBoxAdapter(child: HomeStatsCard()),
+                      // const SliverToBoxAdapter(child: HomeStatsCard()),
 
                       const SliverToBoxAdapter(child: HomeRecommended()),
-
+                      SliverToBoxAdapter(child: SizedBox(height: 20.h)),
                       const SliverToBoxAdapter(child: HomeTripCollections()),
+
+                      SliverToBoxAdapter(child: SizedBox(height: 20.h)),
+
 
                       const SliverToBoxAdapter(child: HomeUpcomingEvents()),
 

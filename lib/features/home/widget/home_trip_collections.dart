@@ -61,10 +61,9 @@ class HomeTripCollections extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                isAr ? "مجموعات الرحلات 🗺️" : "Trip Collections 🗺️",
+              Text("Trip Collections",
                 style: AppStyles.styleBold14(context).copyWith(
-                  color: Colors.black,
+                  color: AppColors.primaryColor,
                   fontSize: 16.sp,
                 ),
               ),

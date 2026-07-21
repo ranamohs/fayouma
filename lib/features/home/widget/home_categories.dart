@@ -59,35 +59,15 @@ class HomeCategories extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                isAr ? "الفئات" : "Categories",
+                "Categories",
                 style: AppStyles.styleBold14(context).copyWith(
-                  color: Colors.black,
+                  color: AppColors.primaryColor,
                   fontSize: 16.sp,
-                ),
-              ),
-              InkWell(
-                onTap: () {},
-                child: Row(
-                  children: [
-                    Text(
-                      isAr ? "عرض الكل" : "See All",
-                      style: AppStyles.styleBold14(context).copyWith(
-                        color: AppColors.secondaryColor,
-                        fontSize: 12.sp,
-                      ),
-                    ),
-                    Icon(
-                      Icons.chevron_right,
-                      color: AppColors.secondaryColor,
-                      size: 16.sp,
-                    ),
-                  ],
                 ),
               ),
             ],
           ),
         ),
-        // Categories Horizontal List
         SizedBox(
           height: 110.h,
           child: ListView.builder(

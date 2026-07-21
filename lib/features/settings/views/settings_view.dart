@@ -67,7 +67,6 @@ class AppSettingsView extends StatelessWidget {
                   'title': language.privacy_policy,
                 },
               ),
-              isAr: isAr,
             ),
             _buildSettingsItem(
               context,
@@ -80,7 +79,7 @@ class AppSettingsView extends StatelessWidget {
                   'title': language.about_us,
                 },
               ),
-              isAr: isAr,
+
             ),
             _buildSettingsItem(
               context,
@@ -93,7 +92,22 @@ class AppSettingsView extends StatelessWidget {
                   'title': language.terms_and_conditions,
                 },
               ),
-              isAr: isAr,
+
+            ),
+
+            _buildSettingsItem(
+              context,
+             icon:  IconsaxPlusLinear.global,
+              title: language.change_language,
+              onTap: () {
+                final currentLocale = context.read<AppBloc>().state.locale;
+                final newLocale = currentLocale.languageCode == 'ar'
+                    ? const Locale('en')
+                    : const Locale('ar');
+                context.read<AppBloc>().add(LocalizationChanged(newLocale));
+
+
+              },
             ),
           ],
         ),
@@ -106,7 +120,6 @@ class AppSettingsView extends StatelessWidget {
         required IconData icon,
         required String title,
         required VoidCallback onTap,
-        required bool isAr,
       }) {
     return Padding(
       padding: EdgeInsets.only(bottom: 16.h),

@@ -132,18 +132,7 @@ class _HomeDrawerState extends State<HomeDrawer> {
                           onTap: () => NavigationHelper.navigateTo(AppRoute.APP_SETTINGS),
                         ),
 
-                        _buildDrawerItem(
-                          context,
-                          IconsaxPlusLinear.global,
-                          language.change_language,
-                          onTap: () {
-                            final currentLocale = context.read<AppBloc>().state.locale;
-                            final newLocale = currentLocale.languageCode == 'ar'
-                                ? const Locale('en')
-                                : const Locale('ar');
-                            context.read<AppBloc>().add(LocalizationChanged(newLocale));
-                          },
-                        ),
+
 
                         if (isLogin) ...[
                           _buildDrawerItem(

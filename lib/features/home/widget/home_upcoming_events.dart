@@ -48,7 +48,7 @@ class HomeUpcomingEvents extends StatelessWidget {
               Text(
            "Upcoming Events 📅",
                 style: AppStyles.styleBold14(context).copyWith(
-                  color: Colors.black,
+                  color: AppColors.primaryColor,
                   fontSize: 16.sp,
                 ),
               ),

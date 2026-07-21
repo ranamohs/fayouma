@@ -5,6 +5,7 @@ import 'package:fayouma/core/resources/app_colors.dart';
 import '../../contact_us/contact_us_view.dart';
 import '../../home/views/home_view.dart';
 import '../../settings/views/account_view.dart';
+import '../../settings/views/settings_view.dart';
 
 class UnAuthorizedViews extends StatelessWidget {
   const UnAuthorizedViews({
@@ -39,11 +40,6 @@ class AuthorizedViews extends StatelessWidget {
       children: [
         const HomeView(),
         const _PlaceholderView(
-          title: "Explore",
-          icon: Icons.explore_outlined,
-          description: "Discover Fayoum's top attractions and secret spots.",
-        ),
-        const _PlaceholderView(
           title: "Planner",
           icon: Icons.calendar_month_outlined,
           description: "Plan and customize your upcoming trips and schedule.",
@@ -53,6 +49,7 @@ class AuthorizedViews extends StatelessWidget {
           icon: Icons.favorite_outline_rounded,
           description: "Your curated list of must-visit places and events.",
         ),
+        AppSettingsView(),
         AccountView(),
       ],
     );
@@ -77,10 +74,7 @@ class _PlaceholderView extends StatelessWidget {
     String displayDesc = description;
 
     if (isAr) {
-      if (title == "Explore") {
-        displayTitle = "استكشف";
-        displayDesc = "اكتشف أفضل المعالم السياحية والوجهات في الفيوم.";
-      } else if (title == "Planner") {
+if (title == "Planner") {
         displayTitle = "المخطط";
         displayDesc = "خطط وجدول رحلاتك القادمة بكل سهولة.";
       } else if (title == "Favorites") {
