@@ -171,17 +171,7 @@ class _SettingsViewState extends State<AccountView> with RouteAware {
                                   },
 
                                 ),
-                                if (userType != 'user')
-                                  _buildSettingsItem(
-                                    context,
-                                    icon: IconsaxPlusLinear.car,
-                                    title: language.my_car,
-                                    subtitle: language.update_vehicle_info,
-                                    onTap: () {
-                                      NavigationHelper.navigateTo(AppRoute.MY_CAR);
-                                    },
 
-                                  ),
 
                                 _buildSettingsItem(
                                   context,
