@@ -7,12 +7,16 @@ import '../../../../core/states/banner_shimmer_loading.dart';
 import '../../banners/cubit/banner_cubit.dart';
 import '../../banners/cubit/banner_state.dart';
 import '../../banners/data/banner_model.dart';
+import '../../categories/cubit/category_cubit.dart';
+import '../../categories/cubit/category_state.dart';
+import '../../categories/data/category_model.dart';
+import '../../categories/widgets/category_shimmer_loading.dart';
 import '../cubit/home_cubit/home_cubit.dart';
 import '../widget/home_drawer.dart';
 import '../widget/home_app_bar.dart';
 import '../widget/home_search_bar.dart';
 import '../widget/home_banner_section.dart';
-import '../widget/home_categories.dart';
+import '../../categories/views/home_categories.dart';
 import '../widget/home_stats_card.dart';
 import '../widget/home_recommended.dart';
 import '../widget/home_trip_collections.dart';
@@ -33,6 +37,7 @@ class _HomeViewState extends State<HomeView> {
     return MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => BannerCubit()..fetchBanners()),
+        BlocProvider(create: (context) => CategoryCubit()..fetchCategories()),
         BlocProvider(create: (context) => HomeCubit()..fetchHomeData()),
       ],
       child: Container(
@@ -53,6 +58,7 @@ class _HomeViewState extends State<HomeView> {
                   color: AppColors.secondaryColor,
                   onRefresh: () async {
                     context.read<BannerCubit>().fetchBanners();
+                    context.read<CategoryCubit>().fetchCategories();
                     context.read<HomeCubit>().fetchHomeData();
                   },
                   child: CustomScrollView(
@@ -74,7 +80,19 @@ class _HomeViewState extends State<HomeView> {
                         ),
                       ),
 
-                      const SliverToBoxAdapter(child: HomeCategories()),
+                      SliverToBoxAdapter(
+                        child: BlocBuilder<CategoryCubit, CategoryState>(
+                          builder: (context, state) {
+                            if (state is CategoryLoading) {
+                              return const CategoryShimmerLoading();
+                            }
+                            final categories = state is CategoryLoaded
+                                ? state.categories
+                                : <CategoryModel>[];
+                            return HomeCategories(categories: categories);
+                          },
+                        ),
+                      ),
 
                       // const SliverToBoxAdapter(child: HomeStatsCard()),
 

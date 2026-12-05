@@ -236,20 +236,7 @@ class _LoginViewBodyState extends State<LoginViewBody> {
       ),
       child: Row(
         children: [
-          GestureDetector(
-            onTap: _showCountryPicker,
-            child: Container(
-              padding: EdgeInsets.symmetric(horizontal: 12.w),
-              child: Row(
-                children: [
-                  Text(selectedCountry.flag, style: TextStyle(fontSize: 20.sp)),
-                  Icon(Icons.keyboard_arrow_down, color: Colors.grey, size: 18.sp),
-                  SizedBox(width: 8.w),
-                  Container(width: 1, height: 24.h, color: Colors.grey.shade300),
-                ],
-              ),
-            ),
-          ),
+Icon(Icons.phone , color: Colors.grey, size: 22.sp),
           Expanded(
             child: CustomTextField(
               controller: phoneController,
@@ -292,51 +279,13 @@ class _LoginViewBodyState extends State<LoginViewBody> {
     );
   }
 
-  void _showCountryPicker() {
-    showModalBottomSheet(
-      context: context,
-      shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20.r))),
-      builder: (context) {
-        return Container(
-          padding: EdgeInsets.all(20.r),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                AppLocalizations.of(context)!.select_country,
-                style: TextStyle(fontSize: 18.sp, fontWeight: FontWeight.bold, fontFamily: 'Cairo'),
-              ),
-              SizedBox(height: 20.h),
-              Expanded(
-                child: ListView.separated(
-                  itemCount: countries.length,
-                  separatorBuilder: (context, index) => const Divider(),
-                  itemBuilder: (context, index) {
-                    final country = countries[index];
-                    return ListTile(
-                      leading: Text(country.flag, style: TextStyle(fontSize: 24.sp)),
-                      title: Text(country.name, style: TextStyle(fontFamily: 'Cairo')),
-                      trailing: Text(country.code),
-                      onTap: () {
-                        setState(() => selectedCountry = country);
-                        Navigator.pop(context);
-                      },
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
+
 
   void _login() {
     if (formKey.currentState?.validate() ?? false) {
       final phone = phoneController.text.trim();
       final password = passwordController.text.trim();
-      final fullPhone = "${selectedCountry.code}$phone";
+      final fullPhone = phone;
       context.read<AuthCubit>().login(fullPhone, password);
     }
   }

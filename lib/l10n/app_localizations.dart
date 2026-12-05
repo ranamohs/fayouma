@@ -1180,6 +1180,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Comment'**
   String get comment;
+
+  String get discover_fayoum;
+  String get magical_trips_await;
+  String get explore_destinations;
+  String get failed_load_image;
+  String get app_preferences;
+  String get push_notifications;
+  String get app_version;
+  String get fayoum_explorer;
+  String get my_profile_section;
+  String get edit_profile_subtitle;
+  String get account_security;
+  String get logout_subtitle;
+  String get delete_account_subtitle;
+  String get trips;
+  String get favorites;
+  String get points;
+  String get sign_in_now;
+  String get join_fayouma_family;
+  String get delete_account_confirm_title;
+  String get delete_account_confirm_desc;
+  String get cancel_action;
+  String get confirm_delete;
+  String get guest_welcome;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

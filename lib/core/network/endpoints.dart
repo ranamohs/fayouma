@@ -17,6 +17,7 @@ class EndPoints {
   static const String SEND_VERIFICATION_CODE = "/send-verification-code";
   static const String RESET_PASSWORD = "/reset-password";
   static const String BANNERS = "/banners";
+  static const String CATEGORIES = "/categories";
   static const String HOME = "/home";
   static const String PASSENGERS_REQUESTS = "/passengers-requests";
   static const String TRIPS = "/trips";

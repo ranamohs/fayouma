@@ -4,7 +4,7 @@ import 'package:fayouma/core/firebase/firebase.dart';
 import 'package:fayouma/core/manager/di/di_manager.dart';
 import 'package:fayouma/core/navigation/navigation.dart';
 import 'package:fayouma/features/registration/cubit/auth_cubit.dart';
-import 'package:fayouma/app/bloc/app_bloc.dart';
+import 'package:fayouma/features/settings/widgets/settings_tile.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -12,8 +12,8 @@ import 'package:iconsax_plus/iconsax_plus.dart';
 import 'package:fayouma/core/resources/app_colors.dart';
 import 'package:fayouma/core/resources/app_styles.dart';
 
+import '../../../core/resources/images.dart';
 import '../../../l10n/app_localizations.dart';
-
 
 class AccountView extends StatefulWidget {
   const AccountView({super.key});
@@ -25,11 +25,9 @@ class AccountView extends StatefulWidget {
 class _SettingsViewState extends State<AccountView> with RouteAware {
   final bool isLogin = Caching.instance!.readBoolean(CachingKey.IS_LOGIN);
   String? userType;
-
   String? userName;
   String? email;
   String? userImage;
-  bool isNotificationsEnabled = true;
 
   @override
   void initState() {
@@ -68,214 +66,292 @@ class _SettingsViewState extends State<AccountView> with RouteAware {
   @override
   Widget build(BuildContext context) {
     final language = AppLocalizations.of(context)!;
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
 
     return BlocProvider(
       create: (context) =>
           AuthCubit(getIt.get<IFirebaseAuth>(), getIt.get<IFirebaseStore>()),
       child: Builder(builder: (context) {
-        return Scaffold(
-          backgroundColor: AppColors.scaffold,
-          appBar: AppBar(
-            backgroundColor: AppColors.primaryColor,
-            elevation: 0,
-            title: Text(
-              language.profile,
-              style: AppStyles.styleBold16(context).copyWith(color: Colors.white),
+        return Container(
+          decoration: BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(AppImages.pngs.homeBg),
+              fit: BoxFit.cover,
             ),
-            // actions: [
-            //   Transform.scale(
-            //     scale: 0.9,
-            //     child: Switch(
-            //       value: isNotificationsEnabled,
-            //       onChanged: (value) {
-            //         setState(() {
-            //           isNotificationsEnabled = value;
-            //         });
-            //       },
-            //       activeColor: Colors.green,
-            //       activeTrackColor: Colors.green.withOpacity(0.5),
-            //     ),
-            //   ),
-            // ],
-
           ),
-          body: Column(
-            children: [
-              Expanded(
-                child: RefreshIndicator(
-                  onRefresh: () async {
-                    await init();
-                  },
-                  child: SingleChildScrollView(
-                    physics: const AlwaysScrollableScrollPhysics(),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        SizedBox(height: 30.h),
-                        if (isLogin) ...{
-                          Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              ClipOval(
-                                child: userImage != null && userImage!.isNotEmpty
-                                    ? CachedNetworkImage(
-                                  imageUrl: userImage!,
-                                  fit: BoxFit.cover,
-                                  width: 120.w,
-                                  height: 120.h,
-                                  placeholder: (context, url) => const CircularProgressIndicator(),
-                                  errorWidget: (context, url, error) => Icon(IconsaxPlusLinear.profile, size: 55.r),
-                                )
-                                    : Icon(IconsaxPlusLinear.profile, size: 55.r),
+          child: Scaffold(
+            backgroundColor:Colors.transparent,
+            appBar: AppBar(
+              backgroundColor: AppColors.primaryColor,
+              elevation: 0,
+              title: Text(
+                language.profile,
+                style: AppStyles.styleBold16(context).copyWith(color: Colors.white),
+              ),
+              centerTitle: true,
+            ),
+            body: RefreshIndicator(
+              color: AppColors.secondaryColor,
+              onRefresh: () async {
+                await init();
+              },
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 24.h),
+                  child: Column(
+                    children: [
+                      // Simple & Minimalist Profile Header
+                      _buildMinimalHeader(context, language),
+                      SizedBox(height: 30.h),
+
+                      if (isLogin) ...[
+                        // Grouped Settings List
+                        Container(
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16.r),
+                            boxShadow: [
+                              BoxShadow(
+                                color: Colors.black.withOpacity(0.02),
+                                blurRadius: 10,
+                                offset: const Offset(0, 4),
                               ),
                             ],
                           ),
-                          SizedBox(height: 12.h),
-                          // Row(
-                          //   mainAxisAlignment: MainAxisAlignment.center,
-                          //   children: [
-                          //     const Icon(Icons.star, color: Colors.amber, size: 18),
-                          //     SizedBox(width: 4.w),
-                          //     Text(
-                          //       "4.8",
-                          //       style: AppStyles.styleMedium14(context),
-                          //     ),
-                          //   ],
-                          // ),
-                          SizedBox(height: 8.h),
-                          Text(
-                            userName ?? "",
-                            style: AppStyles.styleBold14(context)
-                                .copyWith(color: AppColors.primaryColor),
-                          ),
-                          SizedBox(height: 30.h),
-                        } else ...{
-                          // Guest mode placeholder or simple message
-                          const Icon(IconsaxPlusLinear.profile, size: 80, color: Colors.grey),
-                          SizedBox(height: 16.h),
-                          Text(language.hello, style: AppStyles.styleBold20(context)),
-                          SizedBox(height: 30.h),
-                        },
-                        Padding(
-                          padding: EdgeInsets.symmetric(horizontal: 20.w),
-                          child: Column(
-                            children: [
-                              if (isLogin) ...[
-                                _buildSettingsItem(
-                                  context,
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(16.r),
+                            child: Column(
+                              children: [
+                                SettingsTile(
                                   icon: IconsaxPlusLinear.edit,
+                                  iconBgColor: AppColors.primaryColor.withOpacity(0.08),
+                                  iconColor: AppColors.primaryColor,
                                   title: language.edit_profile,
+                                  subtitle: language.edit_profile_subtitle,
                                   onTap: () async {
                                     await NavigationHelper.navigateTo(AppRoute.EDIT_PROFILE);
                                     init();
                                   },
-
                                 ),
-
-
-                                _buildSettingsItem(
-                                  context,
-                                 icon:  IconsaxPlusLinear.logout,
-                                 title:  language.logout,
+                                _buildDivider(),
+                                SettingsTile(
+                                  icon: IconsaxPlusLinear.logout,
+                                  iconBgColor: AppColors.secondaryColor.withOpacity(0.12),
+                                  iconColor: AppColors.secondaryColor,
+                                  title: language.logout,
+                                  subtitle: language.logout_subtitle,
                                   onTap: () => context.read<AuthCubit>().signOut(),
                                 ),
-                                _buildSettingsItem(
-                                  context,
+                                _buildDivider(),
+                                SettingsTile(
                                   icon: IconsaxPlusLinear.trash,
-                                  title: language.delete_account,
-                                  titleColor: Colors.red,
+                                  iconBgColor: Colors.red.withOpacity(0.08),
                                   iconColor: Colors.red,
-                                  onTap: () {
-                                    // TODO: Show delete account confirmation
-                                    context.read<AuthCubit>().signOut();
-                                  },
-
+                                  title: language.delete_account,
+                                  subtitle: language.delete_account_subtitle,
+                                  onTap: () => _showDeleteConfirmation(context, isAr, language),
                                 ),
                               ],
-                            ],
+                            ),
                           ),
                         ),
-                        SizedBox(height: 50.h),
+                      ] else ...[
+                        // Simple Minimal Guest Mode Info & Login Button
+                        _buildMinimalGuestCard(context, language),
                       ],
-                    ),
+                    ],
                   ),
                 ),
               ),
-            ],
+            ),
           ),
         );
       }),
     );
   }
 
-  Widget _buildSettingsItem(
-      BuildContext context, {
-        required IconData icon,
-        required String title,
-        String? subtitle,
-        required VoidCallback onTap,
-        Color? titleColor,
-        Color? iconColor,
-      }) {
-    return Padding(
-      padding: EdgeInsets.only(bottom: 16.h),
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(12.r),
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 4.h),
-          child: Row(
-            children: [
-              Container(
-                padding: EdgeInsets.all(10.r),
-                decoration: BoxDecoration(
-                  color: AppColors.offWhiteColor,
-                  borderRadius: BorderRadius.circular(12.r),
-                  boxShadow: [
-                    BoxShadow(
-                      color: Colors.black.withOpacity(0.05),
-                      blurRadius: 5,
-                      offset: const Offset(0, 2),
-                    ),
-                  ],
-                ),
-                child: Icon(
-                  icon,
-                  color: iconColor ?? AppColors.primaryColor,
-                  size: 24.r,
-                ),
-              ),
-              SizedBox(width: 16.w),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: AppStyles.styleMedium14(context).copyWith(
-                        color: titleColor ?? AppColors.offBlackColor,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    if (subtitle != null)
-                      Text(
-                        subtitle,
-                        style: AppStyles.styleRegular10(context).copyWith(
-                          color: AppColors.lightGreyColor,
-                        ),
-                      ),
-                  ],
-                ),
-              ),
-              Icon(
-                Icons.arrow_forward_ios,
-                size: 22.r,
-                color: Colors.grey.shade400,
-              ),
-            ],
+  Widget _buildMinimalHeader(BuildContext context, AppLocalizations language) {
+    if (!isLogin) {
+      return Column(
+        children: [
+          Container(
+            padding: EdgeInsets.all(16.r),
+            decoration: BoxDecoration(
+              color: AppColors.primaryColor.withOpacity(0.08),
+              shape: BoxShape.circle,
+            ),
+            child: Icon(
+              IconsaxPlusLinear.profile,
+              size: 60.r,
+              color: AppColors.primaryColor,
+            ),
+          ),
+          SizedBox(height: 12.h),
+          Text(
+            language.guest_welcome,
+            style: AppStyles.styleBold14(context).copyWith(
+              color: AppColors.primaryColor,
+              fontSize: 15.sp,
+            ),
+          ),
+        ],
+      );
+    }
+
+    return Column(
+      children: [
+        // Profile picture with very thin gold border
+        Container(
+          padding: EdgeInsets.all(3.r),
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            border: Border.all(
+              color: AppColors.secondaryColor,
+              width: 1.5.r,
+            ),
+          ),
+          child: CircleAvatar(
+            radius: 46.r,
+            backgroundColor: Colors.grey.shade100,
+            backgroundImage: userImage != null && userImage!.isNotEmpty
+                ? CachedNetworkImageProvider(userImage!)
+                : null,
+            child: userImage == null || userImage!.isEmpty
+                ? Icon(IconsaxPlusLinear.profile, size: 36.r, color: Colors.grey.shade500)
+                : null,
           ),
         ),
+        SizedBox(height: 12.h),
+
+        // User Name
+        Text(
+          userName ?? "",
+          style: AppStyles.styleBold16(context).copyWith(
+            color: AppColors.primaryColor,
+            fontSize: 16.sp,
+          ),
+        ),
+        SizedBox(height: 4.h),
+
+        // Email
+        Text(
+          email ?? "",
+          style: AppStyles.styleRegular12(context).copyWith(
+            color: Colors.grey.shade600,
+            fontSize: 12.sp,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMinimalGuestCard(BuildContext context, AppLocalizations language) {
+    return Container(
+      width: double.infinity,
+      padding: EdgeInsets.all(20.r),
+      decoration: BoxDecoration(
+        color: Colors.white,
+        borderRadius: BorderRadius.circular(16.r),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.02),
+            blurRadius: 10,
+            offset: const Offset(0, 4),
+          ),
+        ],
       ),
+      child: Column(
+        children: [
+          Text(
+            language.join_fayouma_family,
+            style: AppStyles.styleRegular12(context).copyWith(
+              color: Colors.grey.shade600,
+              fontSize: 12.sp,
+            ),
+            textAlign: TextAlign.center,
+          ),
+          SizedBox(height: 20.h),
+          SizedBox(
+            width: double.infinity,
+            height: 44.h,
+            child: ElevatedButton(
+              onPressed: () {
+                NavigationHelper.navigateTo(AppRoute.LOGIN);
+              },
+              style: ElevatedButton.styleFrom(
+                backgroundColor: AppColors.secondaryColor,
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(12.r),
+                ),
+                elevation: 0,
+              ),
+              child: Text(
+                language.login,
+                style: AppStyles.styleBold14(context).copyWith(
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildDivider() {
+    return Divider(
+      height: 1,
+      thickness: 1,
+      color: Colors.grey.shade100,
+      indent: 52.w,
+    );
+  }
+
+  void _showDeleteConfirmation(BuildContext context, bool isAr, AppLocalizations language) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) {
+        return AlertDialog(
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16.r)),
+          title: Text(
+            language.delete_account_confirm_title,
+            style: TextStyle(
+              fontWeight: FontWeight.bold,
+              fontSize: 14.sp,
+              color: Colors.red,
+              fontFamily: 'Cairo',
+            ),
+          ),
+          content: Text(
+            language.delete_account_confirm_desc,
+            style: TextStyle(
+              fontSize: 12.sp,
+              color: Colors.grey.shade700,
+              fontFamily: 'Cairo',
+            ),
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(dialogContext),
+              child: Text(
+                language.cancel_action,
+                style: const TextStyle(color: Colors.grey, fontFamily: 'Cairo'),
+              ),
+            ),
+            TextButton(
+              onPressed: () {
+                Navigator.pop(dialogContext);
+                context.read<AuthCubit>().signOut();
+              },
+              child: Text(
+                language.confirm_delete,
+                style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold, fontFamily: 'Cairo'),
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

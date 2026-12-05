@@ -85,27 +85,27 @@ class _HomeAppBarState extends State<HomeAppBar> {
               ],
             ),
           ),
-          Container(
-            decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.7),
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
-                  blurRadius: 8,
-                  offset: const Offset(0, 2),
-                ),
-              ],
-            ),
-            child: IconButton(
-              onPressed: () {},
-              icon: Icon(
-                Icons.notifications_none_outlined,
-                color: AppColors.primaryColor,
-                size: 24.sp,
-              ),
-            ),
-          ),
+          // Container(
+          //   decoration: BoxDecoration(
+          //     color: Colors.white.withOpacity(0.7),
+          //     shape: BoxShape.circle,
+          //     boxShadow: [
+          //       BoxShadow(
+          //         color: Colors.black.withOpacity(0.05),
+          //         blurRadius: 8,
+          //         offset: const Offset(0, 2),
+          //       ),
+          //     ],
+          //   ),
+          //   child: IconButton(
+          //     onPressed: () {},
+          //     icon: Icon(
+          //       Icons.notifications_none_outlined,
+          //       color: AppColors.primaryColor,
+          //       size: 24.sp,
+          //     ),
+          //   ),
+          // ),
         ],
       ),
     );

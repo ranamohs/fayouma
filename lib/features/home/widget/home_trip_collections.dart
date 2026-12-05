@@ -165,45 +165,7 @@ class HomeTripCollections extends StatelessWidget {
                                   fontSize: 9.sp,
                                 ),
                               ),
-                              SizedBox(height: 4.h),
-                              // Stacked Avatars Row
-                              Row(
-                                children: [
-                                  SizedBox(
-                                    width: 48.w,
-                                    height: 16.h,
-                                    child: Stack(
-                                      children: List.generate(avatars.length, (i) {
-                                        return Positioned(
-                                          left: i * 12.w,
-                                          child: Container(
-                                            decoration: BoxDecoration(
-                                              shape: BoxShape.circle,
-                                              border: Border.all(
-                                                color: Colors.white,
-                                                width: 1.w,
-                                              ),
-                                            ),
-                                            child: CircleAvatar(
-                                              radius: 7.r,
-                                              backgroundImage: NetworkImage(avatars[i]),
-                                            ),
-                                          ),
-                                        );
-                                      }),
-                                    ),
-                                  ),
-                                  SizedBox(width: 4.w),
-                                  Text(
-                                    col["extraCount"],
-                                    style: TextStyle(
-                                      color: Colors.white,
-                                      fontSize: 8.sp,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                ],
-                              ),
+
                             ],
                           ),
                         ),

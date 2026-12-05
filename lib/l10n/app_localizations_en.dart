@@ -552,4 +552,73 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get comment => 'Comment';
+
+  @override
+  String get discover_fayoum => 'Discover Fayoum';
+
+  @override
+  String get magical_trips_await => 'Magical Trips Await You';
+
+  @override
+  String get explore_destinations => 'Explore top tourist destinations & unique activities';
+
+  @override
+  String get failed_load_image => 'Failed to load image';
+
+  @override
+  String get app_preferences => 'APP PREFERENCES';
+
+  @override
+  String get push_notifications => 'Push Notifications';
+
+  @override
+  String get app_version => 'App Version';
+
+  @override
+  String get fayoum_explorer => 'Fayoum Explorer 🌴';
+
+  @override
+  String get my_profile_section => 'MY PROFILE';
+
+  @override
+  String get edit_profile_subtitle => 'Update your profile details and photo';
+
+  @override
+  String get account_security => 'ACCOUNT & SECURITY';
+
+  @override
+  String get logout_subtitle => 'Safe sign out from your account';
+
+  @override
+  String get delete_account_subtitle => 'Permanently delete your account & data';
+
+  @override
+  String get trips => 'Trips';
+
+  @override
+  String get favorites => 'Favorites';
+
+  @override
+  String get points => 'Points';
+
+  @override
+  String get sign_in_now => 'Sign In to Your Account';
+
+  @override
+  String get join_fayouma_family => 'Join Fayouma family to book trips and explore magical sightseeing places.';
+
+  @override
+  String get delete_account_confirm_title => 'Delete Account Permanently';
+
+  @override
+  String get delete_account_confirm_desc => 'Are you sure you want to delete your account? This action is permanent and will completely remove all your stored data.';
+
+  @override
+  String get cancel_action => 'Cancel';
+
+  @override
+  String get confirm_delete => 'Yes, Delete';
+
+  @override
+  String get guest_welcome => 'Welcome, Valued Guest';
 }

@@ -36,93 +36,70 @@ class UnAuthorizedBottomNavBar extends StatelessWidget {
       ),
     ];
 
-    return Container(
-      margin: EdgeInsets.only(
-        left: 20.w,
-        right: 20.w,
-        bottom: Platform.isIOS ? 28.h : 16.h,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.primaryColor.withOpacity(0.92), // Deep teal (0xFF184F5A)
-        borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(
-          color: Colors.white.withOpacity(0.12),
-          width: 1.w,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(24.r),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: List.generate(items.length, (index) {
-                final item = items[index];
-                final isSelected = currentIndex == index;
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(24.r),
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
+        child: Padding(
+          padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            children: List.generate(items.length, (index) {
+              final item = items[index];
+              final isSelected = currentIndex == index;
 
-                return Expanded(
-                  child: GestureDetector(
-                    onTap: () => context.read<NavigationCubit>().updateIndex(index),
-                    behavior: HitTestBehavior.opaque,
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeInOut,
-                      padding: EdgeInsets.symmetric(vertical: 6.h),
-                      margin: EdgeInsets.symmetric(horizontal: 16.w),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.secondaryColor.withOpacity(0.12)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          AnimatedScale(
-                            scale: isSelected ? 1.15 : 1.0,
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeOutBack,
-                            child: Icon(
-                              isSelected ? item.activeIcon : item.inactiveIcon,
-                              color: isSelected ? AppColors.secondaryColor : Colors.white.withOpacity(0.65),
-                              size: 22.sp,
-                            ),
+              return Expanded(
+                child: GestureDetector(
+                  onTap: () => context.read<NavigationCubit>().updateIndex(index),
+                  behavior: HitTestBehavior.opaque,
+                  child: AnimatedContainer(
+                    duration: const Duration(milliseconds: 300),
+                    curve: Curves.easeInOut,
+                    margin: EdgeInsets.symmetric(horizontal: 16.w),
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? AppColors.secondaryColor.withOpacity(0.12)
+                          : Colors.transparent,
+                      borderRadius: BorderRadius.circular(16.r),
+                    ),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        AnimatedScale(
+                          scale: isSelected ? 1.15 : 1.0,
+                          duration: const Duration(milliseconds: 300),
+                          curve: Curves.easeOutBack,
+                          child: Icon(
+                            isSelected ? item.activeIcon : item.inactiveIcon,
+                            color: isSelected ? AppColors.secondaryColor : Colors.white.withOpacity(0.65),
+                            size: 22.sp,
                           ),
-                          SizedBox(height: 3.h),
-                          Text(
-                            isAr ? item.labelAr : item.labelEn,
-                            style: TextStyle(
-                              fontSize: 10.sp,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                              color: isSelected ? AppColors.secondaryColor : Colors.white.withOpacity(0.65),
-                            ),
+                        ),
+                        SizedBox(height: 3.h),
+                        Text(
+                          isAr ? item.labelAr : item.labelEn,
+                          style: TextStyle(
+                            fontSize: 10.sp,
+                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
+                            color: isSelected ? AppColors.secondaryColor : Colors.white.withOpacity(0.65),
                           ),
-                          SizedBox(height: 2.h),
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
-                            height: 3.h,
-                            width: isSelected ? 16.w : 0,
-                            decoration: BoxDecoration(
-                              color: AppColors.secondaryColor,
-                              borderRadius: BorderRadius.circular(1.5.r),
-                            ),
+                        ),
+                        SizedBox(height: 2.h),
+                        AnimatedContainer(
+                          duration: const Duration(milliseconds: 300),
+                          height: 3.h,
+                          width: isSelected ? 16.w : 0,
+                          decoration: BoxDecoration(
+                            color: AppColors.secondaryColor,
+                            borderRadius: BorderRadius.circular(1.5.r),
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
                   ),
-                );
-              }),
-            ),
+                ),
+              );
+            }),
           ),
         ),
       ),
@@ -143,14 +120,11 @@ class AuthorizedBottomNavBar extends StatefulWidget {
 }
 
 class _AuthorizedBottomNavBarState extends State<AuthorizedBottomNavBar> {
-  final ChatRepoImpl chatRepo = ChatRepoImpl();
 
   String currentUserId = '';
   String currentUserType = '';
   bool isLoadingUser = true;
 
-  bool get isClient => currentUserType == 'user';
-  bool get isDriver => currentUserType == 'driver' || currentUserType == 'admin';
 
   @override
   void initState() {

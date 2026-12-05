@@ -1,53 +1,35 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:fayouma/app/config/config.dart';
 import 'package:fayouma/core/resources/app_styles.dart';
 import 'package:fayouma/core/resources/app_colors.dart';
+import 'package:fayouma/features/categories/data/category_model.dart';
 
 class HomeCategories extends StatelessWidget {
-  const HomeCategories({super.key});
+  final List<CategoryModel> categories;
+  const HomeCategories({super.key, required this.categories});
+
+  String _getImageUrl(String imagePath) {
+    if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
+      return imagePath;
+    }
+    try {
+      final uri = Uri.parse(Config.BASE_URL);
+      final host = '${uri.scheme}://${uri.host}';
+      return '$host$imagePath';
+    } catch (_) {
+      return imagePath;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final bool isAr = isArabic(context);
+    if (categories.isEmpty) {
+      return const SizedBox.shrink();
+    }
 
-    final List<Map<String, dynamic>> categories = [
-      {
-        "title": isAr ? "سفاري" : "Safari",
-        "icon": Icons.directions_car_filled_outlined,
-        "color": const Color(0xFFFBF1DE),
-        "iconColor": const Color(0xFFC58E23),
-      },
-      {
-        "title": isAr ? "بحيرات" : "Lakes",
-        "icon": Icons.water_outlined,
-        "color": const Color(0xFFE2F0F7),
-        "iconColor": const Color(0xFF2B7FA6),
-      },
-      {
-        "title": isAr ? "تراث" : "Heritage",
-        "icon": Icons.account_balance_outlined,
-        "color": const Color(0xFFFBECE8),
-        "iconColor": const Color(0xFFC35436),
-      },
-      {
-        "title": isAr ? "طبيعة" : "Nature",
-        "icon": Icons.forest_outlined,
-        "color": const Color(0xFFE6F3EC),
-        "iconColor": const Color(0xFF358C5A),
-      },
-      {
-        "title": isAr ? "طعام" : "Food",
-        "icon": Icons.restaurant_outlined,
-        "color": const Color(0xFFFCF0EA),
-        "iconColor": const Color(0xFFD67341),
-      },
-      {
-        "title": isAr ? "أنشطة" : "Activities",
-        "icon": Icons.rowing_outlined,
-        "color": const Color(0xFFEBEBFA),
-        "iconColor": const Color(0xFF5A5AB5),
-      },
-    ];
+    final bool isAr = isArabic(context);
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -75,16 +57,19 @@ class HomeCategories extends StatelessWidget {
             padding: EdgeInsets.symmetric(horizontal: 12.w),
             itemCount: categories.length,
             itemBuilder: (context, index) {
-              final cat = categories[index];
+              final category = categories[index];
+              final title = isAr ? category.name.ar : category.name.en;
               return Padding(
                 padding: EdgeInsets.symmetric(horizontal: 6.w),
                 child: Column(
                   children: [
                     Container(
-                      width: 64.w,
-                      height: 64.h,
+                      width: 45.w,
+                      height: 45.h,
+                      margin: EdgeInsets.all(7.w)  ,
+                      padding: EdgeInsets.all(3),
                       decoration: BoxDecoration(
-                        color: cat["color"],
+                        color: AppColors.lightGrey,
                         borderRadius: BorderRadius.circular(20.r),
                         boxShadow: [
                           BoxShadow(
@@ -94,15 +79,30 @@ class HomeCategories extends StatelessWidget {
                           ),
                         ],
                       ),
-                      child: Icon(
-                        cat["icon"],
-                        color: cat["iconColor"],
-                        size: 28.sp,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(20.r),
+                        child: CachedNetworkImage(
+                          imageUrl: _getImageUrl(category.image),
+                          width: 44.w,
+                          height: 44.h,
+                          fit: BoxFit.cover,
+                          placeholder: (context, url) => Container(
+                            color: AppColors.lightGrey,
+                          ),
+                          errorWidget: (context, url, error) => Container(
+                            color: AppColors.lightGrey,
+                            child: Icon(
+                              Icons.image_not_supported_outlined,
+                              color: AppColors.grey,
+                              size: 24.sp,
+                            ),
+                          ),
+                        ),
                       ),
                     ),
                     SizedBox(height: 6.h),
                     Text(
-                      cat["title"],
+                      title,
                       style: AppStyles.styleBold14(context).copyWith(
                         color: Colors.black87,
                         fontSize: 11.sp,

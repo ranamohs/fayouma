@@ -552,4 +552,73 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get comment => 'تعليق';
+
+  @override
+  String get discover_fayoum => 'اكتشف الفيوم';
+
+  @override
+  String get magical_trips_await => 'رحلات ساحرة بانتظارك';
+
+  @override
+  String get explore_destinations => 'استكشف أفضل الوجهات السياحية والأنشطة المميزة';
+
+  @override
+  String get failed_load_image => 'تعذر تحميل الصورة';
+
+  @override
+  String get app_preferences => 'تفضيلات التطبيق';
+
+  @override
+  String get push_notifications => 'الإشعارات الفورية';
+
+  @override
+  String get app_version => 'إصدار التطبيق';
+
+  @override
+  String get fayoum_explorer => 'مستكشف الفيوم 🌴';
+
+  @override
+  String get my_profile_section => 'الملف الشخصي';
+
+  @override
+  String get edit_profile_subtitle => 'تعديل بياناتك وصورتك الشخصية';
+
+  @override
+  String get account_security => 'الحساب والأمان';
+
+  @override
+  String get logout_subtitle => 'تسجيل الخروج الآمن من الحساب';
+
+  @override
+  String get delete_account_subtitle => 'حذف حسابك وبياناتك نهائياً';
+
+  @override
+  String get trips => 'الرحلات';
+
+  @override
+  String get favorites => 'المفضلة';
+
+  @override
+  String get points => 'النقاط';
+
+  @override
+  String get sign_in_now => 'سجل دخولك الآن';
+
+  @override
+  String get join_fayouma_family => 'انضم لعائلة فيومة واستمتع بحجز أفضل الرحلات واستكشاف معالم الفيوم الساحرة.';
+
+  @override
+  String get delete_account_confirm_title => 'حذف الحساب نهائياً';
+
+  @override
+  String get delete_account_confirm_desc => 'هل أنت متأكد من رغبتك في حذف الحساب؟ هذا الإجراء نهائي وسيؤدي إلى حذف جميع بياناتك المسجلة لدينا.';
+
+  @override
+  String get cancel_action => 'تراجع';
+
+  @override
+  String get confirm_delete => 'نعم، حذف';
+
+  @override
+  String get guest_welcome => 'مرحباً بك، زائرنا الكريم';
 }

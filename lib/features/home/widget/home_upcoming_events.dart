@@ -154,15 +154,15 @@ class HomeUpcomingEvents extends StatelessWidget {
                                 ),
                               ],
                             ),
-                            Positioned(
-                              bottom: 0,
-                              right: 0,
-                              child: Icon(
-                                Icons.bookmark_border_rounded,
-                                color: AppColors.secondaryColor,
-                                size: 16.sp,
-                              ),
-                            ),
+                            // Positioned(
+                            //   bottom: 0,
+                            //   right: 50,
+                            //   child: Icon(
+                            //     Icons.bookmark_border_rounded,
+                            //     color: AppColors.secondaryColor,
+                            //     size: 16.sp,
+                            //   ),
+                            // ),
                           ],
                         ),
                       ),
