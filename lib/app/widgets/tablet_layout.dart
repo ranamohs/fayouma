@@ -1,9 +1,7 @@
 part of 'widgets.dart';
 
 class TabletLayout extends StatelessWidget {
-  const TabletLayout({
-    super.key,
-  });
+  const TabletLayout({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -16,14 +14,7 @@ class TabletLayout extends StatelessWidget {
             splitScreenMode: true,
             builder: (context, child) => MaterialApp(
               debugShowCheckedModeBanner: false,
-              builder: (context, child) {
-                return MediaQuery(
-                  data: MediaQuery.of(context).copyWith(
-                    textScaler: TextScaler.noScaling,
-                  ),
-                  child: child!,
-                );
-              },
+              builder: displayBuilder,
               title: Config.APP_NAME,
               navigatorKey: NavigationHelper.navigatorKey,
               // navigatorObservers: [
@@ -35,20 +26,15 @@ class TabletLayout extends StatelessWidget {
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
               ],
-              supportedLocales: const [
-                Locale('ar'),
-                Locale('en'),
-              ],
+              supportedLocales: const [Locale('ar'), Locale('en')],
               onGenerateRoute: NavigationHelper.generateRoute,
               theme: MaterialTheme.light(),
               initialRoute: AppRoute.BOTTOM_NAV_BAR,
             ),
           );
-        }
-        else {
+        } else {
           return const NoInternetConnection();
         }
-
       },
     );
   }

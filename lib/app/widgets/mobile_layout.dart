@@ -1,9 +1,7 @@
 part of 'widgets.dart';
 
 class MobileLayout extends StatelessWidget {
-  const MobileLayout({
-    super.key,
-  });
+  const MobileLayout({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -17,14 +15,7 @@ class MobileLayout extends StatelessWidget {
             builder: (context, child) => MaterialApp(
               title: Config.APP_NAME,
               debugShowCheckedModeBanner: false,
-              builder: (context, child) {
-                return MediaQuery(
-                  data: MediaQuery.of(context).copyWith(
-                    textScaler: TextScaler.noScaling,
-                  ),
-                  child: child!,
-                );
-              },
+              builder: displayBuilder,
               navigatorKey: NavigationHelper.navigatorKey,
               navigatorObservers: [
                 NavigationHelper.routeObserver,
@@ -37,10 +28,7 @@ class MobileLayout extends StatelessWidget {
                 GlobalWidgetsLocalizations.delegate,
                 GlobalCupertinoLocalizations.delegate,
               ],
-              supportedLocales: const [
-                Locale('ar'),
-                Locale('en'),
-              ],
+              supportedLocales: const [Locale('ar'), Locale('en')],
               onGenerateRoute: NavigationHelper.generateRoute,
               theme: state.isDarkMode
                   ? MaterialTheme.dark()

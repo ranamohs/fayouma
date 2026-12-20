@@ -1,277 +1,104 @@
-import 'dart:io';
-import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:fayouma/features/chat/data/repo/chat_repository.dart';
+import 'package:iconsax_plus/iconsax_plus.dart';
 
-import '../../../core/caching/caching.dart';
-import '../../../core/resources/app_colors.dart';
 import '../cubit/navigation_cubit.dart';
 
-class UnAuthorizedBottomNavBar extends StatelessWidget {
-  const UnAuthorizedBottomNavBar({
-    super.key,
-    required this.currentIndex,
-  });
-
+class FayoumaBottomBar extends StatelessWidget {
+  const FayoumaBottomBar({super.key, required this.currentIndex});
   final int currentIndex;
+
+  static const _items = [
+    (IconsaxPlusLinear.home_2, 'Home', 'الرئيسية'),
+    (IconsaxPlusLinear.search_normal_1, 'Explore', 'استكشف'),
+    (IconsaxPlusLinear.calendar_1, 'Planner', 'المخطط'),
+    (IconsaxPlusLinear.heart, 'Favorites', 'المفضلة'),
+    (Icons.confirmation_number_outlined, 'Bookings', 'حجوزاتي'),
+  ];
 
   @override
   Widget build(BuildContext context) {
-    final bool isAr = Caching.instance?.readString(CachingKey.LANGUAGE) == 'ar';
-
-    final List<_NavBarItemData> items = [
-      _NavBarItemData(
-        activeIcon: Icons.home_rounded,
-        inactiveIcon: Icons.home_outlined,
-        labelAr: 'الرئيسية',
-        labelEn: 'Home',
-      ),
-      _NavBarItemData(
-        activeIcon: Icons.contact_support_rounded,
-        inactiveIcon: Icons.contact_support_outlined,
-        labelAr: 'اتصل بنا',
-        labelEn: 'Contact Us',
-      ),
-    ];
-
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24.r),
-      child: BackdropFilter(
-        filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-        child: Padding(
-          padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceAround,
-            children: List.generate(items.length, (index) {
-              final item = items[index];
-              final isSelected = currentIndex == index;
-
-              return Expanded(
-                child: GestureDetector(
-                  onTap: () => context.read<NavigationCubit>().updateIndex(index),
-                  behavior: HitTestBehavior.opaque,
-                  child: AnimatedContainer(
-                    duration: const Duration(milliseconds: 300),
-                    curve: Curves.easeInOut,
-                    margin: EdgeInsets.symmetric(horizontal: 16.w),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? AppColors.secondaryColor.withOpacity(0.12)
-                          : Colors.transparent,
-                      borderRadius: BorderRadius.circular(16.r),
-                    ),
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        AnimatedScale(
-                          scale: isSelected ? 1.15 : 1.0,
-                          duration: const Duration(milliseconds: 300),
-                          curve: Curves.easeOutBack,
-                          child: Icon(
-                            isSelected ? item.activeIcon : item.inactiveIcon,
-                            color: isSelected ? AppColors.secondaryColor : Colors.white.withOpacity(0.65),
-                            size: 22.sp,
-                          ),
-                        ),
-                        SizedBox(height: 3.h),
-                        Text(
-                          isAr ? item.labelAr : item.labelEn,
-                          style: TextStyle(
-                            fontSize: 10.sp,
-                            fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                            color: isSelected ? AppColors.secondaryColor : Colors.white.withOpacity(0.65),
-                          ),
-                        ),
-                        SizedBox(height: 2.h),
-                        AnimatedContainer(
-                          duration: const Duration(milliseconds: 300),
-                          height: 3.h,
-                          width: isSelected ? 16.w : 0,
-                          decoration: BoxDecoration(
-                            color: AppColors.secondaryColor,
-                            borderRadius: BorderRadius.circular(1.5.r),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final bottom = MediaQuery.viewPaddingOf(context).bottom;
+    return CustomPaint(
+      painter: _WavePainter(bottom),
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(8, 27, 8, bottom + 5),
+        child: Row(
+          children: [
+            for (int i = 0; i < _items.length; i++)
+              Expanded(
+                child: _Destination(
+                  icon: _items[i].$1,
+                  label: ar ? _items[i].$3 : _items[i].$2,
+                  selected: i == currentIndex,
+                  onTap: () => context.read<NavigationCubit>().updateIndex(i),
                 ),
-              );
-            }),
-          ),
+              ),
+          ],
         ),
       ),
     );
   }
 }
 
-class AuthorizedBottomNavBar extends StatefulWidget {
-  const AuthorizedBottomNavBar({
-    super.key,
-    required this.currentIndex,
+class _Destination extends StatelessWidget {
+  const _Destination({
+    required this.icon,
+    required this.label,
+    required this.selected,
+    required this.onTap,
   });
-
-  final int currentIndex;
-
-  @override
-  State<AuthorizedBottomNavBar> createState() => _AuthorizedBottomNavBarState();
-}
-
-class _AuthorizedBottomNavBarState extends State<AuthorizedBottomNavBar> {
-
-  String currentUserId = '';
-  String currentUserType = '';
-  bool isLoadingUser = true;
-
-
-  @override
-  void initState() {
-    super.initState();
-    _loadCurrentUser();
-  }
-
-  Future<void> _loadCurrentUser() async {
-    currentUserId =
-        await Caching.instance!.readSecret(CachingKey.USER_ID) ?? '';
-    currentUserType =
-        Caching.instance!.readString(CachingKey.USER_TYPE);
-
-    if (mounted) {
-      setState(() {
-        isLoadingUser = false;
-      });
-    }
-  }
+  final IconData icon;
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final bool isAr = Caching.instance?.readString(CachingKey.LANGUAGE) == 'ar';
-
-    final List<_NavBarItemData> items = [
-      _NavBarItemData(
-        activeIcon: Icons.home_rounded,
-        inactiveIcon: Icons.home_outlined,
-        labelAr: 'الرئيسية',
-        labelEn: 'Home',
-      ),
-
-      _NavBarItemData(
-        activeIcon: Icons.calendar_month_rounded,
-        inactiveIcon: Icons.calendar_month_outlined,
-        labelAr: 'المخطط',
-        labelEn: 'Planner',
-      ),
-      _NavBarItemData(
-        activeIcon: Icons.favorite_rounded,
-        inactiveIcon: Icons.favorite_outline_rounded,
-        labelAr: 'المفضلة',
-        labelEn: 'Favorites',
-      ),
-      _NavBarItemData(
-        activeIcon: Icons.settings,
-        inactiveIcon: Icons.settings,
-        labelAr: 'الاعدادات',
-        labelEn: 'Settings',
-      ),
-      _NavBarItemData(
-        activeIcon: Icons.person_rounded,
-        inactiveIcon: Icons.person_outline_rounded,
-        labelAr: 'الملف الشخصي',
-        labelEn: 'Profile',
-      ),
-    ];
-
-    return Container(
-      margin: EdgeInsets.only(
-        left: 20.w,
-        right: 20.w,
-        bottom: Platform.isIOS ? 28.h : 16.h,
-      ),
-      decoration: BoxDecoration(
-        color: AppColors.primaryColor.withOpacity(0.92), // Deep teal (0xFF184F5A)
-        borderRadius: BorderRadius.circular(24.r),
-        border: Border.all(
-          color: Colors.white.withOpacity(0.12),
-          width: 1.w,
-        ),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withOpacity(0.2),
-            blurRadius: 12,
-            offset: const Offset(0, 4),
-          ),
-        ],
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(24.r),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Padding(
-            padding: EdgeInsets.symmetric(vertical: 8.h, horizontal: 4.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: List.generate(items.length, (index) {
-                final item = items[index];
-                final isSelected = widget.currentIndex == index;
-
-                return Expanded(
-                  child: GestureDetector(
-                    onTap: () => context.read<NavigationCubit>().updateIndex(index),
-                    behavior: HitTestBehavior.opaque,
-                    child: AnimatedContainer(
-                      duration: const Duration(milliseconds: 300),
-                      curve: Curves.easeInOut,
-                      padding: EdgeInsets.symmetric(vertical: 6.h),
-                      decoration: BoxDecoration(
-                        color: isSelected
-                            ? AppColors.secondaryColor.withOpacity(0.12)
-                            : Colors.transparent,
-                        borderRadius: BorderRadius.circular(16.r),
-                      ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          AnimatedScale(
-                            scale: isSelected ? 1.15 : 1.0,
-                            duration: const Duration(milliseconds: 300),
-                            curve: Curves.easeOutBack,
-                            child: Icon(
-                              isSelected ? item.activeIcon : item.inactiveIcon,
-                              color: isSelected ? AppColors.secondaryColor : Colors.white.withOpacity(0.65),
-                              size: 22.sp,
-                            ),
-                          ),
-                          SizedBox(height: 3.h),
-                          Text(
-                            isAr ? item.labelAr : item.labelEn,
-                            style: TextStyle(
-                              fontFamily: 'Cairo',
-                              fontSize: 9.sp,
-                              fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                              color: isSelected ? AppColors.secondaryColor : Colors.white.withOpacity(0.65),
-                            ),
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            textAlign: TextAlign.center,
-                          ),
-                          SizedBox(height: 2.h),
-                          AnimatedContainer(
-                            duration: const Duration(milliseconds: 300),
-                            height: 3.h,
-                            width: isSelected ? 12.w : 0,
-                            decoration: BoxDecoration(
-                              color: AppColors.secondaryColor,
-                              borderRadius: BorderRadius.circular(1.5.r),
-                            ),
-                          ),
-                        ],
-                      ),
+    final color = selected ? const Color(0xffffac32) : Colors.white;
+    return Semantics(
+      selected: selected,
+      button: true,
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: onTap,
+        child: Center(
+          heightFactor: 1,
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            width: 56,
+            height: 57,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: selected ? const Color(0x24d9a15d) : Colors.transparent,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                AnimatedScale(
+                  scale: selected ? 1.13 : 1,
+                  duration: const Duration(milliseconds: 200),
+                  child: Icon(icon == IconsaxPlusLinear.home_2
+                      ? (selected ? Icons.home_rounded : Icons.home_outlined)
+                      : icon, color: color, size: 22),
+                ),
+                const SizedBox(height: 4),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    label,
+                    maxLines: 1,
+                    style: TextStyle(
+                      fontFamily: 'Cairo',
+                      fontSize: 12,
+                      height: 1.35,
+                      fontWeight: selected ? FontWeight.bold : FontWeight.w500,
+                      color: color,
                     ),
                   ),
-                );
-              }),
+                ),
+              ],
             ),
           ),
         ),
@@ -280,16 +107,40 @@ class _AuthorizedBottomNavBarState extends State<AuthorizedBottomNavBar> {
   }
 }
 
-class _NavBarItemData {
-  final IconData activeIcon;
-  final IconData inactiveIcon;
-  final String labelAr;
-  final String labelEn;
+class _WavePainter extends CustomPainter {
+  const _WavePainter(this.bottom);
+  final double bottom;
 
-  _NavBarItemData({
-    required this.activeIcon,
-    required this.inactiveIcon,
-    required this.labelAr,
-    required this.labelEn,
-  });
+  @override
+  void paint(Canvas canvas, Size size) {
+    final w = size.width;
+    final bounds = Offset.zero & size;
+    Path wave(double edge, double valley) => Path()
+      ..moveTo(0, 14 + edge)
+      ..cubicTo(.17 * w, -26 + edge, .28 * w, 27 + valley, .48 * w, 27 + valley)
+      ..cubicTo(.66 * w, 27 + valley, .76 * w, -11 + edge, w, 30 + edge)
+      ..lineTo(w, size.height)
+      ..lineTo(0, size.height)
+      ..close();
+    canvas.drawPath(
+      wave(0, 0),
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [Color(0xffeda73a), Color(0xffc77400), Color(0xffefac43)],
+        ).createShader(bounds),
+    );
+    canvas.drawPath(wave(5, 1.5), Paint()..color = const Color(0xfffffbf4));
+    canvas.drawPath(
+      wave(7, 3),
+      Paint()
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xff003c42), Color(0xff00282f)],
+        ).createShader(bounds),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_WavePainter oldDelegate) => oldDelegate.bottom != bottom;
 }

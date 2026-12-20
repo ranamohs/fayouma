@@ -64,13 +64,13 @@ class NavigationHelper {
       case AppRoute.LOGIN:
         return MaterialPageRoute(
           settings: settings,
-          builder: (_) => const LoginView(),
+          builder: (_) => const Access(),
         );
 
       case AppRoute.SIGN_UP:
         return MaterialPageRoute(
           settings: settings,
-          builder: (_) => const SignUpView(),
+          builder: (_) => const Access(register:true),
         );
 
       case AppRoute.SELECT_ROLE:
@@ -154,7 +154,7 @@ class NavigationHelper {
       case AppRoute.ON_BOARDING:
         return MaterialPageRoute(
           settings: settings,
-          builder: (_) => const OnBoardingView(),
+          builder: (_) => const Welcome(),
         );
 
 

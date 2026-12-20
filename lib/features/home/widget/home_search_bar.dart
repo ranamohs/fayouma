@@ -1,3 +1,4 @@
+import '../views/directory_map.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fayouma/core/resources/app_styles.dart';
@@ -24,10 +25,10 @@ class HomeSearchBar extends StatelessWidget {
             ),
           ],
         ),
-        child: TextField(
+        child: TextField(textInputAction:TextInputAction.search,onSubmitted:(v)=>browse(context,v),
           textAlignVertical: TextAlignVertical.center,
           decoration: InputDecoration(
-            hintText: "Search attractions, tours, lakes...",
+            hintText: Localizations.localeOf(context).languageCode=="ar"?"ابحث باسم المكان أو المنطقة":"Search attractions, tours, lakes...",
             hintStyle: AppStyles.styleRegular12(context).copyWith(
               color: Colors.grey[400],
               fontSize: 12.sp,

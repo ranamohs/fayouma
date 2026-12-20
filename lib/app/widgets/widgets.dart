@@ -1,3 +1,4 @@
+import '../display.dart';
 import 'package:fayouma/app/config/config.dart';
 import 'package:fayouma/core/logger/talker.dart';
 import 'package:fayouma/core/navigation/navigation.dart';

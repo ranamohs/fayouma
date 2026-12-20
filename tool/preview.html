@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فيومة • معاينة الموبايل</title>
+<style>
+@font-face{font-family:Cairo;src:url(/phone/assets/assets/fonts/Cairo-Regular.ttf)}
+*{box-sizing:border-box}
+body{margin:0;background:#e9f1ef;color:#143e39;font:16px Cairo,Tahoma,sans-serif}
+main{min-height:100dvh;display:flex;gap:clamp(44px,8vw,140px);align-items:center;justify-content:center;padding:22px}
+aside{max-width:310px}h1{font-size:36px;line-height:1.45;margin:8px 0}p{color:#42645f;line-height:1.9}
+small{font-weight:bold;color:#996028}button{cursor:pointer;font:inherit;color:inherit;border:0;background:transparent;border-radius:12px;padding:8px 14px}
+[aria-pressed=true]{background:#115c54;color:white}nav{display:flex;gap:4px;padding:5px;background:white;border-radius:16px;width:fit-content}
+iframe{border:9px solid #172f2e;border-radius:36px;width:408px;height:min(862px,94dvh);background:white;box-shadow:0 24px 56px #1c43352e}
+@media(max-width:790px){main{padding:0;flex-direction:column;gap:8px}aside{padding-top:8px}aside>*:not(nav){display:none}iframe{width:min(100%,420px);height:calc(100dvh - 78px);border:0;border-radius:15px}}
+</style>
+<main>
+<aside>
+<small>فيومة  /  معاينة الموبايل</small>
+<h1>اكتشف الفيوم</h1>
+<p>اختاري Explore من الشريط السفلي لعرض الخريطة. اضغطي على أي نشاط لعرض تفاصيله أو حفظه في المفضلة وخطة الزيارات.</p>
+<nav><button aria-pressed="true" data-mode="demo">بيانات تجريبية</button><button aria-pressed="false" data-mode="local">الباك المحلي</button></nav>
+<p id="status">الأسماء والتقييمات والأسعار للتجربة فقط.</p>
+</aside>
+<iframe title="تطبيق فيومة" src="/phone/?source=demo"></iframe>
+</main>
+<script>
+for(const btn of document.querySelectorAll('button'))btn.onclick=()=>{
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',b===btn)
+ document.querySelector('iframe').src='/phone/?source='+btn.dataset.mode;
+ document.querySelector('#status').textContent=btn.dataset.mode==='demo'?'الأسماء والتقييمات والأسعار للتجربة فقط.':'يعرض الأنشطة المنشورة من Laravel على المنفذ 8000. لو مفيش أنشطة مفعّلة هتظهر القائمة فاضية.';
+}
+</script>
+</html>

@@ -1,202 +1,172 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:fayouma/core/resources/app_styles.dart';
-import 'package:fayouma/core/resources/app_colors.dart';
 
-class HomeRecommended extends StatelessWidget {
-  const HomeRecommended({super.key});
+import '../../customer.dart';
+import '../views/directory_map.dart';
 
+class HomeRecommended extends StatelessWidget{final Future<List<Json>> data;final VoidCallback reload;const HomeRecommended({super.key,required this.data,required this.reload});
   @override
   Widget build(BuildContext context) {
-    final bool isAr = isArabic(context);
-
-    final List<Map<String, dynamic>> items = [
-      {
-        "title": isAr ? "وادي الريان" : "Wadi El Rayan",
-        "rating": "4.9",
-        "reviews": "68",
-        "distance": "12 km",
-        "bestTime": isAr ? "الأفضل عند الغروب" : "Best at Sunset",
-        "image": "https://images.unsplash.com/photo-1547036967-23d11aacaee0?q=80&w=300&auto=format&fit=crop",
-      },
-      {
-        "title": isAr ? "البحيرة السحرية" : "Magic Lake",
-        "rating": "4.8",
-        "reviews": "54",
-        "distance": "18 km",
-        "bestTime": isAr ? "الأفضل بعد الظهر" : "Best in Afternoon",
-        "image": "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?q=80&w=300&auto=format&fit=crop",
-      },
-      {
-        "title": isAr ? "قرية تونس" : "Tunis Village",
-        "rating": "4.7",
-        "reviews": "36",
-        "distance": "22 km",
-        "bestTime": isAr ? "الأفضل في الصباح" : "Best in Morning",
-        "image": "https://images.unsplash.com/photo-1518495973542-4542c06a5843?q=80&w=300&auto=format&fit=crop",
-      },
-    ];
-
+    final ar = arabic(context);
     return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // Section Header
         Padding(
-          padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 8.h),
+          padding: EdgeInsets.symmetric(horizontal: 16.w),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                "Famous places",
-                style: AppStyles.styleBold14(context).copyWith(
-                  color: AppColors.primaryColor,
-                  fontSize: 16.sp,
+              Expanded(
+                child: Text(
+                  ar ? 'الأنشطة والخدمات' : 'Activities & services',
+                  style: TextStyle(
+                    color: sea,
+                    fontSize: 16.sp,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
-              InkWell(
-                onTap: () {},
-                child: Row(
-                  children: [
-                    Text("See All",
-                      style: AppStyles.styleBold14(context).copyWith(
-                        color: AppColors.secondaryColor,
-                        fontSize: 12.sp,
-                      ),
-                    ),
-                    Icon(
-                      Icons.chevron_right,
-                      color: AppColors.secondaryColor,
-                      size: 16.sp,
-                    ),
-                  ],
+              TextButton(
+                onPressed: () => browse(context),
+                child: Text(
+                  ar ? 'عرض الكل' : 'See All',
+                  style: const TextStyle(color: Color(0xffb86b00)),
                 ),
               ),
             ],
           ),
         ),
-        // Horizontal List
         SizedBox(
           height: 200.h,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            padding: EdgeInsets.symmetric(horizontal: 12.w),
-            itemCount: items.length,
-            itemBuilder: (context, index) {
-              final item = items[index];
-              return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6.w),
-                child: Container(
-                  width: 160.w,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(20.r),
-                    image: DecorationImage(
-                      image: NetworkImage(item["image"]),
-                      fit: BoxFit.cover,
-                    ),
+          child: FutureBuilder<List<Json>>(
+            future: data,
+            builder: (_, s) {
+              if (s.hasError)
+                return Center(
+                  child: TextButton(
+                    onPressed: reload,
+                    child: Text(ar ? 'إعادة المحاولة' : 'Retry'),
                   ),
-                  child: Container(
-                    decoration: BoxDecoration(
+                );
+              if (!s.hasData)
+                return const Center(child: CircularProgressIndicator());
+              final rows = s.data!;
+              if (rows.isEmpty)
+                return Center(
+                  child: Text(ar ? 'لا توجد أماكن' : 'No places yet'),
+                );
+              return ListView.separated(
+                scrollDirection: Axis.horizontal,
+                padding: EdgeInsets.symmetric(horizontal: 16.w),
+                itemCount: rows.length,
+                separatorBuilder: (_, i) => SizedBox(width: 12.w),
+                itemBuilder: (_, i) {
+                  final row = rows[i];
+                  final url =
+                      [row['cover'],row['logo'],row['area_image'],row['city_image']]
+                          .whereType<String>()
+                          .where((v) => v.startsWith('https://'))
+                          .firstOrNull;
+                  final name = row['name'].toString().toLowerCase();
+                  final background =
+                      name.contains('rayan') || name.contains('الريان')
+                      ? 1
+                      : name.contains('hitan') || name.contains('الحيتان')
+                      ? 2
+                      : 3;
+                  final fallback = Image.asset(
+                    'assets/png/onboarding$background.png',
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    cacheWidth: 420,
+                  );
+                  return GestureDetector(
+                    onTap: () => showPlace(context, row['id']),
+                    child: ClipRRect(
                       borderRadius: BorderRadius.circular(20.r),
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Colors.black.withOpacity(0.1),
-                          Colors.black.withOpacity(0.75),
-                        ],
+                      child: SizedBox(
+                        width: 160.w,
+                        child: Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            if (url == null)
+                              fallback
+                            else
+                              Image.network(
+                                url,
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, e, s) => fallback,
+                              ),
+                            const DecoratedBox(
+                              decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                  begin: Alignment.topCenter,
+                                  end: Alignment.bottomCenter,
+                                  colors: [
+                                    Colors.transparent,
+                                    Color(0xf5002025),
+                                  ],
+                                ),
+                              ),
+                            ),
+                            PositionedDirectional(
+                              end: 6,
+                              top: 6,
+                              child: CircleAvatar(
+                                backgroundColor: Colors.white,
+                                child: favoriteAction(row),
+                              ),
+                            ),
+                            PositionedDirectional(
+                              start: 12,
+                              end: 12,
+                              bottom: 12,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    row['name'],
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: TextStyle(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: 15.sp,
+                                    ),
+                                  ),
+                                  if (row['rating'] != null)
+                                    Text(
+                                      "★ ${row['rating']} (${row['count']})",
+                                      style: const TextStyle(color: gold),
+                                    ),
+                                  const Divider(color: Colors.white38),
+                                  Row(
+                                    children: [
+                                      const Icon(
+                                        Icons.place_outlined,
+                                        color: Colors.white,
+                                        size: 15,
+                                      ),
+                                      Expanded(
+                                        child: Text(
+                                          row['area'] ?? '',
+                                          maxLines: 1,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(
+                                            color: Colors.white,
+                                            fontSize: 12,
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
                       ),
                     ),
-                    padding: EdgeInsets.all(12.r),
-                    child: Stack(
-                      children: [
-                        Positioned(
-                          top: 0,
-                          right: 0,
-                          child: Icon(
-                            Icons.favorite_border_rounded,
-                            color: Colors.white,
-                            size: 20.sp,
-                          ),
-                        ),
-                        Positioned(
-                          left: 0,
-                          right: 0,
-                          bottom: 0,
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Text(
-                                item["title"],
-                                style: TextStyle(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 13.sp,
-                                ),
-                                maxLines: 1,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              SizedBox(height: 2.h),
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.star_rounded,
-                                    color: Colors.amber,
-                                    size: 14.sp,
-                                  ),
-                                  SizedBox(width: 2.w),
-                                  Text(
-                                    "${item["rating"]} (${item["reviews"]} ${isAr ? "تقييم" : "reviews"})",
-                                    style: TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: 9.sp,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              SizedBox(height: 6.h),
-                              Row(
-                                children: [
-                                  Icon(
-                                    Icons.location_on_outlined,
-                                    color: Colors.white70,
-                                    size: 11.sp,
-                                  ),
-                                  SizedBox(width: 2.w),
-                                  Text(
-                                    item["distance"],
-                                    style: TextStyle(
-                                      color: Colors.white70,
-                                      fontSize: 9.sp,
-                                    ),
-                                  ),
-                                  Spacer(),
-                                  Icon(
-                                    Icons.wb_sunny_outlined,
-                                    color: Colors.white70,
-                                    size: 11.sp,
-                                  ),
-                                  SizedBox(width: 2.w),
-                                  Expanded(
-                                    child: Text(
-                                      item["bestTime"],
-                                      style: TextStyle(
-                                        color: Colors.white70,
-                                        fontSize: 8.sp,
-                                      ),
-                                      maxLines: 1,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
+                  );
+                },
               );
             },
           ),

@@ -1,3 +1,4 @@
+import '../../home/views/directory_map.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -41,11 +42,10 @@ class HomeCategories extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                "Categories",
-                style: AppStyles.styleBold14(context).copyWith(
-                  color: AppColors.primaryColor,
-                  fontSize: 16.sp,
-                ),
+                isAr?"الأقسام":"Categories",
+                style: AppStyles.styleBold14(
+                  context,
+                ).copyWith(color: AppColors.primaryColor, fontSize: 16.sp),
               ),
             ],
           ),
@@ -59,56 +59,57 @@ class HomeCategories extends StatelessWidget {
             itemBuilder: (context, index) {
               final category = categories[index];
               final title = isAr ? category.name.ar : category.name.en;
-              return Padding(
-                padding: EdgeInsets.symmetric(horizontal: 6.w),
-                child: Column(
-                  children: [
-                    Container(
-                      width: 45.w,
-                      height: 45.h,
-                      margin: EdgeInsets.all(7.w)  ,
-                      padding: EdgeInsets.all(3),
-                      decoration: BoxDecoration(
-                        color: AppColors.lightGrey,
-                        borderRadius: BorderRadius.circular(20.r),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.02),
-                            blurRadius: 8,
-                            offset: const Offset(0, 4),
-                          ),
-                        ],
-                      ),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(20.r),
-                        child: CachedNetworkImage(
-                          imageUrl: _getImageUrl(category.image),
-                          width: 44.w,
-                          height: 44.h,
-                          fit: BoxFit.cover,
-                          placeholder: (context, url) => Container(
-                            color: AppColors.lightGrey,
-                          ),
-                          errorWidget: (context, url, error) => Container(
-                            color: AppColors.lightGrey,
-                            child: Icon(
-                              Icons.image_not_supported_outlined,
-                              color: AppColors.grey,
-                              size: 24.sp,
+              return GestureDetector(
+                onTap: () => browseCategory(context,category.id,title),
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 6.w),
+                  child: Column(
+                    children: [
+                      Container(
+                        width: 45.w,
+                        height: 45.h,
+                        margin: EdgeInsets.all(7.w),
+                        padding: EdgeInsets.all(3),
+                        decoration: BoxDecoration(
+                          color: AppColors.lightGrey,
+                          borderRadius: BorderRadius.circular(20.r),
+                          boxShadow: [
+                            BoxShadow(
+                              color: Colors.black.withOpacity(0.02),
+                              blurRadius: 8,
+                              offset: const Offset(0, 4),
+                            ),
+                          ],
+                        ),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(20.r),
+                          child: CachedNetworkImage(
+                            imageUrl: _getImageUrl(category.image),
+                            width: 44.w,
+                            height: 44.h,
+                            fit: BoxFit.cover,
+                            placeholder: (context, url) =>
+                                Container(color: AppColors.lightGrey),
+                            errorWidget: (context, url, error) => Container(
+                              color: AppColors.lightGrey,
+                              child: Icon(
+                                Icons.image_not_supported_outlined,
+                                color: AppColors.grey,
+                                size: 24.sp,
+                              ),
                             ),
                           ),
                         ),
                       ),
-                    ),
-                    SizedBox(height: 6.h),
-                    Text(
-                      title,
-                      style: AppStyles.styleBold14(context).copyWith(
-                        color: Colors.black87,
-                        fontSize: 11.sp,
+                      SizedBox(height: 6.h),
+                      Text(
+                        title,
+                        style: AppStyles.styleBold14(
+                          context,
+                        ).copyWith(color: Colors.black87, fontSize: 11.sp),
                       ),
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             },

@@ -14,9 +14,9 @@ class BannerModel {
   factory BannerModel.fromJson(Map<String, dynamic> json) {
     return BannerModel(
       id: json['id'],
-      name: BannerName.fromJson(json['name']),
+      name: BannerName.fromJson(json['name'] is Map<String,dynamic>?json['name']:{}),
       url: json['url'],
-      image: json['image'],
+      image: json['image']??'',
     );
   }
 }

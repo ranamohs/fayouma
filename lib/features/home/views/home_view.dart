@@ -1,3 +1,4 @@
+import '../../../core/network/network.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,13 +12,12 @@ import '../../categories/cubit/category_cubit.dart';
 import '../../categories/cubit/category_state.dart';
 import '../../categories/data/category_model.dart';
 import '../../categories/widgets/category_shimmer_loading.dart';
-import '../cubit/home_cubit/home_cubit.dart';
-import '../widget/home_drawer.dart';
+
+import '../../customer.dart';
 import '../widget/home_app_bar.dart';
 import '../widget/home_search_bar.dart';
 import '../widget/home_banner_section.dart';
 import '../../categories/views/home_categories.dart';
-import '../widget/home_stats_card.dart';
 import '../widget/home_recommended.dart';
 import '../widget/home_trip_collections.dart';
 import '../widget/home_upcoming_events.dart';
@@ -31,6 +31,10 @@ class HomeView extends StatefulWidget {
 }
 
 class _HomeViewState extends State<HomeView> {
+ late Future<List<Json>> places; String? language;
+ Future<List<Json>> loadPlaces()async{final res=await NetworkHelper().get(endPoint:'/listings',withToken:false,language:language);return (res.data['listings'] as List).cast<Json>();}
+ void reload(){setState(()=>places=loadPlaces());}
+ @override void didChangeDependencies(){super.didChangeDependencies();final code=Localizations.localeOf(context).languageCode;if(language!=code){language=code;places=loadPlaces();}}
 
   @override
   Widget build(BuildContext context) {
@@ -38,7 +42,6 @@ class _HomeViewState extends State<HomeView> {
       providers: [
         BlocProvider(create: (context) => BannerCubit()..fetchBanners()),
         BlocProvider(create: (context) => CategoryCubit()..fetchCategories()),
-        BlocProvider(create: (context) => HomeCubit()..fetchHomeData()),
       ],
       child: Container(
         decoration: BoxDecoration(
@@ -49,7 +52,7 @@ class _HomeViewState extends State<HomeView> {
         ),
         child: Scaffold(
           backgroundColor: Colors.transparent,
-          drawer: const HomeDrawer(),
+          drawer: const TravelDrawer(),
           body: SafeArea(
             bottom: false,
             child: BlocBuilder<BannerCubit, BannerState>(
@@ -57,9 +60,7 @@ class _HomeViewState extends State<HomeView> {
                 return RefreshIndicator(
                   color: AppColors.secondaryColor,
                   onRefresh: () async {
-                    context.read<BannerCubit>().fetchBanners();
-                    context.read<CategoryCubit>().fetchCategories();
-                    context.read<HomeCubit>().fetchHomeData();
+                    reload();await Future.wait([context.read<BannerCubit>().fetchBanners(),context.read<CategoryCubit>().fetchCategories(),places.then<void>((_) {},onError:(_){})]);
                   },
                   child: CustomScrollView(
                     physics: const BouncingScrollPhysics(),
@@ -75,7 +76,7 @@ class _HomeViewState extends State<HomeView> {
                               return const BannerShimmerLoading();
                             }
                             final banners = state is BannerLoaded ? state.banners : <BannerModel>[];
-                            return HomeBannerSection(banners: banners);
+                            return HomeBannerSection(banners:banners,places:places);
                           },
                         ),
                       ),
@@ -96,7 +97,7 @@ class _HomeViewState extends State<HomeView> {
 
                       // const SliverToBoxAdapter(child: HomeStatsCard()),
 
-                      const SliverToBoxAdapter(child: HomeRecommended()),
+                      SliverToBoxAdapter(child:HomeRecommended(data:places,reload:reload)),
                       SliverToBoxAdapter(child: SizedBox(height: 20.h)),
                       const SliverToBoxAdapter(child: HomeTripCollections()),
 

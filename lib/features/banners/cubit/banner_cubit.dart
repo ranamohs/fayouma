@@ -9,12 +9,9 @@ class BannerCubit extends Cubit<BannerState> {
   Future<void> fetchBanners() async {
     emit(BannerLoading());
     try {
-      final response = await NetworkHelper.instance.get(endPoint: EndPoints.BANNERS);
-      final bannersData = response.data['data'] as List;
-      final banners = bannersData.map((json) => BannerModel.fromJson(json)).toList();
-      emit(BannerLoaded(banners));
+      final banners=<BannerModel>[];for(int page=1;;page++){final response=await NetworkHelper.instance.get(endPoint:EndPoints.BANNERS,params:{'page':page},withToken:false);if(isClosed)return;final json=response.data;banners.addAll((json['data'] as List).map((row)=>BannerModel.fromJson(row)));if(page>=(json['meta']?['last_page']??1))break;}emit(BannerLoaded(banners));
     } catch (e) {
-      emit(BannerError(ErrorHandler.handle(e).failure?.message ?? e.toString()));
+      if(!isClosed)emit(BannerError(ErrorHandler.handle(e).failure?.message ?? e.toString()));
     }
   }
 }

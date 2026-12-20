@@ -57,33 +57,40 @@ class _HomeAppBarState extends State<HomeAppBar> {
                     Text("👋 ", style: TextStyle(fontSize: 16.sp)),
                     SizedBox(width: 5.w),
                     Text(
-                      userName ?? "Guest",
-                      style: AppStyles.styleBold14(context).copyWith(
-                        color: AppColors.secondaryColor,
-                      ),
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                    ),
-                    SizedBox(width: 3.w),
-                    Text(
-                      "Hello  ",
+                      isArabic(context) ? "أهلًا" : "Hello",
                       style: AppStyles.styleRegular14(context).copyWith(
                         color: Colors.grey[700],
                         fontWeight: FontWeight.w500,
                       ),
                     ),
-
+                    SizedBox(width: 5.w),
+                    Flexible(
+                      child: Text(
+                        userName ?? (isArabic(context) ? "زائر" : "Guest"),
+                        style: AppStyles.styleBold14(
+                          context,
+                        ).copyWith(color: AppColors.secondaryColor),
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
                   ],
                 ),
                 SizedBox(height: 2.h),
                 Text(
-                  " ! Ready for your next adventure ",
+                  isArabic(context)
+                      ? "جاهز لمغامرتك الجاية؟"
+                      : "Ready for your next adventure?",
                   style: AppStyles.styleRegular10(
                     context,
                   ).copyWith(color: Colors.grey[600], fontSize: 11.sp),
                 ),
               ],
             ),
+          ),
+          IconButton(
+            onPressed: () => Scaffold.of(context).openDrawer(),
+            icon: const Icon(Icons.menu),
           ),
           // Container(
           //   decoration: BoxDecoration(

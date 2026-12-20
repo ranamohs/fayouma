@@ -37,7 +37,6 @@ class Caching {
   }
 
   Future<void> secureWrite(String key, dynamic value) async {
-    MyTalker.instance.info("Saving secret => $value, with key $key");
     await storage.write(key: key, value: value);
   }
 

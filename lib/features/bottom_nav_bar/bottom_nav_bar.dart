@@ -1,4 +1,4 @@
-import 'dart:io';
+import 'package:flutter/foundation.dart';
 
 import 'package:fayouma/app/config/config.dart';
 import 'package:fayouma/core/caching/caching.dart';
@@ -31,6 +31,7 @@ class BottomNavBarViewState extends State<BottomNavBarView> {
   @override
   void initState() {
     super.initState();
+    if (kIsWeb || const bool.fromEnvironment('DIRECTORY_PREVIEW')) return;
     _checkForUpdate();
     if (isUser) {
       FirebaseAuthService().getCurrentUser().then((user) async {
@@ -58,7 +59,7 @@ class BottomNavBarViewState extends State<BottomNavBarView> {
   }
 
   void _checkForUpdate() {
-    if (Platform.isAndroid) {
+    if (defaultTargetPlatform == TargetPlatform.android) {
       InAppUpdate.checkForUpdate().then((info) {
         if (info.updateAvailability == UpdateAvailability.updateAvailable) {
           InAppUpdate.performImmediateUpdate().then(
@@ -80,7 +81,7 @@ class BottomNavBarViewState extends State<BottomNavBarView> {
 
   @override
   Widget build(BuildContext context) {
-    return Platform.isIOS
+    return !kIsWeb && defaultTargetPlatform == TargetPlatform.iOS
         ? UpgradeAlert(
       upgrader: Upgrader(
           languageCode: 'ar',
@@ -112,17 +113,13 @@ class BottomNavBarViewState extends State<BottomNavBarView> {
           bottom: false,
           child: BlocBuilder<NavigationCubit, int>(
             builder: (context, currentIndex) {
-              return isUser
-                  ? AuthorizedViews(currentIndex: currentIndex)
-                  : UnAuthorizedViews(currentIndex: currentIndex);
+              return BottomNavViews(currentIndex: currentIndex, signedIn: isUser);
             },
           ),
         ),
         bottomNavigationBar: BlocBuilder<NavigationCubit, int>(
           builder: (context, currentIndex) {
-            return isUser
-                ? AuthorizedBottomNavBar(currentIndex: currentIndex)
-                : UnAuthorizedBottomNavBar(currentIndex: currentIndex);
+            return FayoumaBottomBar(currentIndex: currentIndex);
           },
         ),
         floatingActionButton: currentUserType == AppStrings.admin
