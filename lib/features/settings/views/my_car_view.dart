@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:fayouma/core/caching/caching.dart';
@@ -60,8 +61,7 @@ class _MyCarViewState extends State<MyCarView> {
   Widget build(BuildContext context) {
     final language = AppLocalizations.of(context)!;
 
-    return Scaffold(
-      backgroundColor: Colors.white,
+    return TravelScaffold(
       appBar: AppBar(
         backgroundColor: AppColors.primaryColor,
         elevation: 0,

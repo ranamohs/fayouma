@@ -15,6 +15,12 @@ class HomeTripCollections extends StatelessWidget {
       {
         "title": isAr ? "مغامرة الصحراء" : "Desert Adventure",
         "places": isAr ? "٤ أماكن" : "4 Places",
+        "stops": <String>[
+          isAr ? 'وادي الريان' : 'Wadi El Rayan',
+          isAr ? 'البحيرة السحرية' : 'Magic Lake',
+          isAr ? 'جبل المدورة' : 'Gebel El Medawara',
+          isAr ? 'وادي الحيتان' : 'Wadi El Hitan',
+        ],
         "badgeIcon": Icons.wb_sunny_outlined,
         "badgeColor": Colors.orange,
         "extraCount": "+12",
@@ -24,6 +30,11 @@ class HomeTripCollections extends StatelessWidget {
       {
         "title": isAr ? "جولة البحيرات" : "Lakes Tour",
         "places": isAr ? "٣ أماكن" : "3 Places",
+        "stops": <String>[
+          isAr ? 'بحيرة قارون' : 'Lake Qarun',
+          isAr ? 'وادي الريان' : 'Wadi El Rayan',
+          isAr ? 'البحيرة السحرية' : 'Magic Lake',
+        ],
         "badgeIcon": Icons.water_outlined,
         "badgeColor": Colors.blue,
         "extraCount": "+8",
@@ -33,6 +44,13 @@ class HomeTripCollections extends StatelessWidget {
       {
         "title": isAr ? "رحلة تاريخية" : "Historical Journey",
         "places": isAr ? "٥ أماكن" : "5 Places",
+        "stops": <String>[
+          isAr ? 'هرم هوارة' : 'Hawara Pyramid',
+          isAr ? 'هرم اللاهون' : 'Lahun Pyramid',
+          isAr ? 'كوم أوشيم' : 'Kom Aushim',
+          isAr ? 'كرانيس' : 'Karanis',
+          isAr ? 'قصر قارون' : 'Qasr Qarun',
+        ],
         "badgeIcon": Icons.account_balance_outlined,
         "badgeColor": Colors.brown,
         "extraCount": "+15",
@@ -42,19 +60,18 @@ class HomeTripCollections extends StatelessWidget {
       {
         "title": isAr ? "هروب للطبيعة" : "Nature Escape",
         "places": isAr ? "٤ أماكن" : "4 Places",
+        "stops": <String>[
+          isAr ? 'قرية تونس' : 'Tunis Village',
+          isAr ? 'بحيرة قارون' : 'Lake Qarun',
+          isAr ? 'جبل المدورة' : 'Gebel El Medawara',
+          isAr ? 'وادي الريان' : 'Wadi El Rayan',
+        ],
         "badgeIcon": Icons.eco_outlined,
         "badgeColor": Colors.green,
         "extraCount": "+9",
         "image":
             "https://images.unsplash.com/photo-1502082553048-f009c37129b9?q=80&w=300&auto=format&fit=crop",
       },
-    ];
-
-    // Some random avatar URLs for a nice stacked layout
-    final List<String> avatars = [
-      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=100&auto=format&fit=crop",
-      "https://images.unsplash.com/photo-1580489944761-15a19d654956?q=80&w=100&auto=format&fit=crop",
     ];
 
     return Column(
@@ -67,7 +84,7 @@ class HomeTripCollections extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                isAr?"مجموعات الرحلات":"Trip Collections",
+                isAr ? "مجموعات الرحلات" : "Trip Collections",
                 style: AppStyles.styleBold14(
                   context,
                 ).copyWith(color: AppColors.primaryColor, fontSize: 16.sp),
@@ -77,7 +94,7 @@ class HomeTripCollections extends StatelessWidget {
                 child: Row(
                   children: [
                     Text(
-                      isAr?"عرض الكل":"See All",
+                      isAr ? "عرض الكل" : "See All",
                       style: AppStyles.styleBold14(context).copyWith(
                         color: AppColors.secondaryColor,
                         fontSize: 12.sp,
@@ -103,16 +120,7 @@ class HomeTripCollections extends StatelessWidget {
             itemBuilder: (context, index) {
               final col = collections[index];
               return GestureDetector(
-                onTap: () => story(
-                  context,
-                  col,
-                  [
-                    isAr ? 'وادي الريان' : 'Wadi El Rayan',
-                    isAr ? 'طبيعة' : 'Nature',
-                    isAr ? 'آثار' : 'Archaeology',
-                    isAr ? 'طبيعة' : 'Nature',
-                  ][index],
-                ),
+                onTap: () => story(context, col, col['stops'].first),
                 child: Padding(
                   padding: EdgeInsets.symmetric(horizontal: 6.w),
                   child: Container(

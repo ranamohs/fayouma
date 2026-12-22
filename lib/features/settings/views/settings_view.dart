@@ -7,7 +7,7 @@ import 'package:fayouma/core/navigation/navigation.dart';
 import 'package:fayouma/core/resources/app_colors.dart';
 import 'package:fayouma/core/resources/app_styles.dart';
 
-import '../../../core/resources/images.dart';
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import '../../../l10n/app_localizations.dart';
 
 class AppSettingsView extends StatefulWidget {
@@ -25,13 +25,7 @@ class _AppSettingsViewState extends State<AppSettingsView> {
     final language = AppLocalizations.of(context)!;
     final isAr = Localizations.localeOf(context).languageCode == 'ar';
 
-    return Container(
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(AppImages.pngs.homeBg),
-          fit: BoxFit.cover,
-        ),
-      ),
+    return TravelBackdrop(
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(

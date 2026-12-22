@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:fayouma/l10n/app_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -11,8 +12,7 @@ class SelectRoleView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: AppColors.scaffold,
+    return TravelScaffold(
       body: SafeArea(
         top: false,
         child: Column(

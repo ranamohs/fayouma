@@ -6,7 +6,7 @@ import 'package:fayouma/core/firebase/firebase.dart';
 import 'package:fayouma/core/logger/talker.dart';
 import 'package:fayouma/core/navigation/navigation.dart';
 import 'package:fayouma/core/resources/strings.dart';
-import 'package:fayouma/core/resources/images.dart';
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:fayouma/features/bottom_nav_bar/widgets/bottom_nav_bars.dart';
 import 'package:fayouma/features/bottom_nav_bar/widgets/bottom_nav_views.dart';
 import 'package:flutter/material.dart';
@@ -93,13 +93,7 @@ class BottomNavBarViewState extends State<BottomNavBarView> {
   }
 
   Widget _buildNavBarWithBg(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(AppImages.pngs.homeBg),
-          fit: BoxFit.cover,
-        ),
-      ),
+    return TravelBackdrop(
       child: _buildNavBar(context),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import '../../../app/config/config.dart';
 import '../../customer.dart';
 import 'dart:convert';
@@ -12,6 +13,7 @@ import 'package:fayouma/core/caching/caching.dart';
 import 'package:fayouma/core/resources/app_colors.dart';
 
 part 'listing_details.dart';
+part 'detail_widgets.dart';
 part 'saved_listings.dart';
 
 typedef _Row = Map<String, dynamic>;
@@ -59,7 +61,7 @@ Widget _photo(String? url, double size) {
   );
 }
 
-Future<bool?> showPlace(BuildContext context,int id){final lang=Localizations.localeOf(context).languageCode;return Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>_Details(id,lang)));}
+Future<bool?> showPlace(BuildContext context,int id){final lang=Localizations.localeOf(context).languageCode;return Navigator.push<bool>(context,MaterialPageRoute(builder:(_)=>ListingDetailsPage(id,lang)));}
 void browseCategory(BuildContext context,int id,String name)=>Navigator.push(context,MaterialPageRoute(builder:(_)=>DirectoryMap(asList:true,categoryId:id,categoryTitle:name)));
 void browse(BuildContext context, [String search = '']) => Navigator.push(
   context,
@@ -128,8 +130,7 @@ class _DirectoryMapState extends State<DirectoryMap> {
   @override
   Widget build(BuildContext context) {
     final ar = language == 'ar';
-    return Scaffold(
-      backgroundColor: const Color(0xfffffaf3),
+    return TravelScaffold(
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         foregroundColor: AppColors.primaryColor,

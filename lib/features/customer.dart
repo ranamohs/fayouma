@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import '../core/resources/app_colors.dart';
 import '../core/resources/images.dart';
 import '../l10n/app_localizations.dart';
@@ -242,16 +243,11 @@ class _AccessState extends State<Access> {
     ];
     const primary = AppColors.primaryColor;
     final h = (MediaQuery.sizeOf(context).height / 812).clamp(.8, 1.12);
-    return Scaffold(
+    return TravelScaffold(
       resizeToAvoidBottomInset: false,
       body: Stack(
         fit: StackFit.expand,
         children: [
-          Image.asset(
-            AppImages.pngs.loginBg,
-            fit: BoxFit.cover,
-            excludeFromSemantics: true,
-          ),
           SafeArea(
             child: SingleChildScrollView(
               key: ValueKey(create),
@@ -511,8 +507,7 @@ class TravelDrawer extends StatelessWidget {
 
     final owner = Navigator.of(context).overlay!.context;
     return Drawer(
-      backgroundColor: cream,
-      child: SafeArea(
+      child: TravelBackdrop(child: SafeArea(
         child: ListView(
           padding: EdgeInsets.zero,
           children: [
@@ -616,7 +611,7 @@ class TravelDrawer extends StatelessWidget {
               ),
           ],
         ),
-      ),
+      )),
     );
   }
 }
@@ -624,8 +619,7 @@ class TravelDrawer extends StatelessWidget {
 class Profile extends StatelessWidget {
   const Profile({super.key});
   @override
-  Widget build(BuildContext context) => Scaffold(
-    backgroundColor: cream,
+  Widget build(BuildContext context) => TravelScaffold(
     appBar: AppBar(title: Text(arabic(context) ? 'حسابي' : 'Profile')),
     body: ListView(
       padding: const EdgeInsets.all(24),
@@ -676,7 +670,11 @@ class _BookingsState extends State<Bookings> {
   Future<Json> load() async =>
       (await api('/orders?page=$page'))['orders'] as Json;
   void reload() {
-    if (signed) setState(() => data = load());
+    if (signed) {
+      setState(() {
+        data = load();
+      });
+    }
   }
 
   Future<void> cancel(Json row, bool ar) async {
@@ -737,8 +735,7 @@ class _BookingsState extends State<Bookings> {
         ],
       ),
     );
-    return Scaffold(
-      backgroundColor: cream,
+    return TravelScaffold(
       appBar: AppBar(
         title: Text(ar ? 'حجوزاتي وطلباتي' : 'My bookings & requests'),
         actions: [
@@ -936,8 +933,7 @@ class _OrderFormState extends State<OrderForm> {
   @override
   Widget build(BuildContext context) {
     final ar = arabic(context);
-    return Scaffold(
-      backgroundColor: cream,
+    return TravelScaffold(
       appBar: AppBar(
         title: Text(
           widget.booking
@@ -1059,8 +1055,7 @@ class _TravelSettingsState extends State<TravelSettings> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (c) => Scaffold(
-          backgroundColor: cream,
+        builder: (c) => TravelScaffold(
           appBar: AppBar(title: Text(title)),
           body: SafeArea(
             child: FutureBuilder<Json>(
@@ -1096,8 +1091,7 @@ class _TravelSettingsState extends State<TravelSettings> {
   @override
   Widget build(BuildContext context) {
     final ar = arabic(context);
-    return Scaffold(
-      backgroundColor: cream,
+    return TravelScaffold(
       appBar: AppBar(title: Text(ar ? 'الإعدادات' : 'Settings')),
       body: SafeArea(
         child: ListView(
@@ -1225,8 +1219,7 @@ class _AccountEditState extends State<AccountEdit> {
   @override
   Widget build(BuildContext context) {
     final ar = arabic(context), pw = widget.password;
-    return Scaffold(
-      backgroundColor: cream,
+    return TravelScaffold(
       appBar: AppBar(
         title: Text(
           pw

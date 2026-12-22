@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../../core/resources/app_colors.dart';
-import '../../../../core/resources/images.dart';
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import '../../../../core/states/banner_shimmer_loading.dart';
 import '../../banners/cubit/banner_cubit.dart';
 import '../../banners/cubit/banner_state.dart';
@@ -33,7 +33,11 @@ class HomeView extends StatefulWidget {
 class _HomeViewState extends State<HomeView> {
  late Future<List<Json>> places; String? language;
  Future<List<Json>> loadPlaces()async{final res=await NetworkHelper().get(endPoint:'/listings',withToken:false,language:language);return (res.data['listings'] as List).cast<Json>();}
- void reload(){setState(()=>places=loadPlaces());}
+  void reload() {
+    setState(() {
+      places = loadPlaces();
+    });
+  }
  @override void didChangeDependencies(){super.didChangeDependencies();final code=Localizations.localeOf(context).languageCode;if(language!=code){language=code;places=loadPlaces();}}
 
   @override
@@ -43,13 +47,7 @@ class _HomeViewState extends State<HomeView> {
         BlocProvider(create: (context) => BannerCubit()..fetchBanners()),
         BlocProvider(create: (context) => CategoryCubit()..fetchCategories()),
       ],
-      child: Container(
-        decoration: BoxDecoration(
-          image: DecorationImage(
-            image: AssetImage(AppImages.pngs.homeBg),
-            fit: BoxFit.cover,
-          ),
-        ),
+      child: TravelBackdrop(
         child: Scaffold(
           backgroundColor: Colors.transparent,
           drawer: const TravelDrawer(),

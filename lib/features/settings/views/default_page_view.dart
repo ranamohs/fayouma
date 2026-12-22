@@ -8,7 +8,7 @@ import 'package:fayouma/features/settings/cubit/settings_cubit.dart';
 import 'package:fayouma/core/navigation/navigation.dart';
 import 'package:fayouma/l10n/app_localizations.dart';
 
-import '../../../core/resources/images.dart';
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 
 class DefaultPageView extends StatefulWidget {
   final String pageName;
@@ -36,13 +36,7 @@ class _DefaultPageViewState extends State<DefaultPageView> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(AppImages.pngs.homeBg),
-          fit: BoxFit.cover,
-        ),
-      ),
+    return TravelBackdrop(
       child: Scaffold(
         backgroundColor: Colors.transparent,
         appBar: AppBar(

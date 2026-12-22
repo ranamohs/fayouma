@@ -53,6 +53,7 @@ class _HomeBannerSectionState extends State<HomeBannerSection>{
  slides.add((row['name'],row['cover'],()=>showPlace(context,row['id'])));
  if(slides.length==3)break;
  }
+ }
  if(slides.isEmpty){
  for(final title in (ar?['اكتشف الفيوم','خطط لمغامرتك','استكشف المعالم']:['Discover Fayoum','Plan your adventure','Explore attractions'])){
  slides.add((title,null,()=>browse(context)));

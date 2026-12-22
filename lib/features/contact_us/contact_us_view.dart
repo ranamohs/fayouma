@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:fayouma/core/helper/function_helper.dart';
 import 'package:fayouma/core/resources/images.dart';
 import 'package:fayouma/features/contact_us/widget/social_link.dart';
@@ -9,7 +10,7 @@ class ContactUsView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return TravelScaffold(
       floatingActionButton: FloatingActionButton(
         onPressed: () {
           FunctionHelper.urlService.openCall();

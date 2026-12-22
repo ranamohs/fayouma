@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fayouma/core/helper/utils/dialog_util.dart';
@@ -42,10 +43,8 @@ class _ForgetPasswordViewState extends State<ForgetPasswordView> {
         }
       },
       builder: (context, state) {
-        return Scaffold(
-          backgroundColor: AppColors.scaffold,
+        return TravelScaffold(
           appBar: AppBar(
-            backgroundColor: AppColors.scaffold,
             elevation: 0,
             leading: IconButton(
               icon:

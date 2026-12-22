@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:flutter/material.dart';
 import 'directory_map.dart';
 import '../../customer.dart';
@@ -7,8 +8,7 @@ void stories(BuildContext context, List<Json> rows, String title) {
   Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (c) => Scaffold(
-        backgroundColor: cream,
+      builder: (c) => TravelScaffold(
         appBar: AppBar(
           title: Text(
             ar
@@ -48,8 +48,7 @@ void stories(BuildContext context, List<Json> rows, String title) {
                     onTap: () => story(
                       c,
                       row,
-                      row['location'] ??
-                          (row.containsKey('places') ? '' : row['title']),
+                      row['location'] ?? row['stops']?.first ?? row['title'],
                     ),
                   ),
                 ),
@@ -66,8 +65,7 @@ void story(BuildContext context, Json row, String search) {
   Navigator.push(
     context,
     MaterialPageRoute(
-      builder: (c) => Scaffold(
-        backgroundColor: cream,
+      builder: (c) => TravelScaffold(
         body: CustomScrollView(
           slivers: [
             SliverAppBar(
@@ -114,6 +112,47 @@ void story(BuildContext context, Json row, String search) {
                         ),
                         title: Text(row[field]),
                       ),
+                  if (row['stops'] is List<String>) ...[
+                    const SizedBox(height: 12),
+                    Text(
+                      ar ? 'محطات مقترحة' : 'Suggested stops',
+                      style: const TextStyle(
+                        color: sea,
+                        fontSize: 18,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    for (final stop
+                        in (row['stops'] as List<String>).asMap().entries)
+                      Card(
+                        color: Colors.white,
+                        elevation: 0,
+                        child: ListTile(
+                          leading: CircleAvatar(
+                            backgroundColor: sea,
+                            foregroundColor: Colors.white,
+                            child: Text('${stop.key + 1}'),
+                          ),
+                          title: Text(stop.value),
+                          trailing: const Icon(Icons.map_outlined, color: sea),
+                          onTap: () => browse(c, stop.value),
+                        ),
+                      ),
+                  ],
+                  if (row['tip'] != null)
+                    Card(
+                      color: Colors.white,
+                      elevation: 0,
+                      child: ListTile(
+                        leading: const Icon(
+                          Icons.lightbulb_outline,
+                          color: sea,
+                        ),
+                        title: Text(ar ? 'قبل الزيارة' : 'Before you go'),
+                        subtitle: Text(row['tip']),
+                      ),
+                    ),
                   if (row.containsKey('date'))
                     Text(
                       ar
@@ -128,7 +167,11 @@ void story(BuildContext context, Json row, String search) {
                     ),
                     onPressed: () => browse(c, search),
                     icon: const Icon(Icons.travel_explore),
-                    label: Text(ar ? 'استكشف الأماكن' : 'Explore places'),
+                    label: Text(
+                      row.containsKey('stops')
+                          ? (ar ? 'استكشف أول محطة' : 'Explore first stop')
+                          : (ar ? 'استكشف الأماكن' : 'Explore places'),
+                    ),
                   ),
                   TextButton(
                     onPressed: () => browse(c),

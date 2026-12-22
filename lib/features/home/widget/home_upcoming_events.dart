@@ -14,28 +14,40 @@ class HomeUpcomingEvents extends StatelessWidget {
     final List<Map<String, dynamic>> events = [
       {
         "title": isAr ? "مهرجان الفخار" : "Pottery Festival",
-        "date": "25-27 May",
+        "date": isAr ? "٢٥–٢٧ مايو" : "25-27 May",
+        "tip": isAr
+            ? "اسأل ورش قرية تونس عن مواعيد تجربة تشكيل الفخار وتكلفتها قبل الزيارة."
+            : "Ask the workshops in Tunis Village about pottery sessions and prices before visiting.",
         "location": isAr ? "قرية تونس" : "Tunis Village",
         "image":
             "https://images.unsplash.com/photo-1612196808214-b8e1d6145a8c?q=80&w=300&auto=format&fit=crop",
       },
       {
         "title": isAr ? "ليلة التخييم" : "Camping Night",
-        "date": "31 May",
+        "date": isAr ? "٣١ مايو" : "31 May",
+        "tip": isAr
+            ? "اتأكد من نقطة التجمع، ومعدات التخييم المتوفرة، وموعد الرجوع مع المنظم."
+            : "Check the meeting point, camping equipment and return time with the organiser.",
         "location": isAr ? "وادي الريان" : "Wadi El Rayan",
         "image":
             "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?q=80&w=300&auto=format&fit=crop",
       },
       {
         "title": isAr ? "عطلة سفاري الصحراء" : "Desert Safari Weekend",
-        "date": "7-8 June",
+        "date": isAr ? "٧–٨ يونيو" : "7-8 June",
+        "tip": isAr
+            ? "اسأل عن مسار الجولة وعدد الركاب وهل السعر يشمل الانتقالات."
+            : "Ask about the route, group size and whether transport is included.",
         "location": isAr ? "منطقة قارون" : "Qaroun Area",
         "image":
             "https://images.unsplash.com/photo-1539650116574-8efeb43e2750?q=80&w=300&auto=format&fit=crop",
       },
       {
         "title": isAr ? "جولة مراقبة الطيور" : "Bird Watching Tour",
-        "date": "14 June",
+        "date": isAr ? "١٤ يونيو" : "14 June",
+        "tip": isAr
+            ? "اختار ميعاد الجولة مع المرشد واسأل لو محتاج تجيب منظار معاك."
+            : "Confirm the departure time with your guide and ask whether to bring binoculars.",
         "location": isAr ? "وادي الريان" : "Wadi El Rayan",
         "image":
             "https://images.unsplash.com/photo-1452570053594-1b985d6ea890?q=80&w=300&auto=format&fit=crop",
@@ -51,7 +63,7 @@ class HomeUpcomingEvents extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               Text(
-                isAr?"الفعاليات القادمة 📅":"Upcoming Events 📅",
+                isAr ? "الفعاليات القادمة 📅" : "Upcoming Events 📅",
                 style: AppStyles.styleBold14(
                   context,
                 ).copyWith(color: AppColors.primaryColor, fontSize: 16.sp),
@@ -61,7 +73,7 @@ class HomeUpcomingEvents extends StatelessWidget {
                 child: Row(
                   children: [
                     Text(
-                      isAr?"عرض الكل":"See All",
+                      isAr ? "عرض الكل" : "See All",
                       style: AppStyles.styleBold14(context).copyWith(
                         color: AppColors.secondaryColor,
                         fontSize: 12.sp,

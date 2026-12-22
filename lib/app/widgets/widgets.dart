@@ -1,6 +1,6 @@
 import '../display.dart';
 import 'package:fayouma/app/config/config.dart';
-import 'package:fayouma/core/logger/talker.dart';
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:fayouma/core/navigation/navigation.dart';
 import 'package:fayouma/core/resources/images.dart';
 import 'package:fayouma/core/resources/theme.dart';

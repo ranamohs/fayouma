@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:fayouma/core/caching/caching.dart';
@@ -146,14 +147,14 @@ class _ChatViewState extends State<ChatView> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return Scaffold(
+      return TravelScaffold(
         appBar: AppBar(title: const Text('محادثة')),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     if (errorMessage != null) {
-      return Scaffold(
+      return TravelScaffold(
         appBar: AppBar(title: const Text('محادثة')),
         body: Center(
           child: Padding(
@@ -167,7 +168,7 @@ class _ChatViewState extends State<ChatView> {
       );
     }
 
-    return Scaffold(
+    return TravelScaffold(
       appBar: AppBar(title: Text(appBarTitle , style: AppStyles.styleBold16(context).copyWith(
         color: AppColors.primaryColor,
       ),)),

@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:iconsax_plus/iconsax_plus.dart';
@@ -68,14 +69,14 @@ class _UserListViewState extends State<UserListView> {
   @override
   Widget build(BuildContext context) {
     if (isLoading) {
-      return Scaffold(
+      return TravelScaffold(
         appBar: AppBar(title: const Text('محادثات')),
         body: const Center(child: CircularProgressIndicator()),
       );
     }
 
     if (currentUserId.isEmpty) {
-      return Scaffold(
+      return TravelScaffold(
         appBar: AppBar(title: const Text('محادثات')),
         body: const Center(
           child: Text('بيانات المستخدم غير موجودة'),
@@ -83,7 +84,7 @@ class _UserListViewState extends State<UserListView> {
       );
     }
 
-    return Scaffold(
+    return TravelScaffold(
       appBar: AppBar(
         title: const Text('محادثات'),
       ),

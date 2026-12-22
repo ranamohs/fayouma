@@ -151,7 +151,7 @@ class _SavedListingsState extends State<SavedListings> {
     final code = Localizations.localeOf(context).languageCode;
     final ar = code == 'ar';
     final plan = widget.planner;
-    return Scaffold(
+    return TravelScaffold(
       appBar: AppBar(
         title: Text(
           plan

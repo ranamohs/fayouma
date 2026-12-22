@@ -1,3 +1,4 @@
+import 'package:fayouma/core/widgets/travel_scaffold.dart';
 import 'package:fayouma/l10n/app_localizations.dart';
 import 'package:fayouma/core/firebase/firebase.dart';
 import 'package:fayouma/core/manager/di/di_manager.dart';
@@ -50,16 +51,9 @@ class _LoginViewBodyState extends State<LoginViewBody> {
   Widget build(BuildContext context) {
     final language = AppLocalizations.of(context)!;
 
-    return Scaffold(
+    return TravelScaffold(
       body: Stack(
         children: [
-          // Background Image
-          Positioned.fill(
-            child: Image.asset(
-              AppImages.pngs.loginBg,
-              fit: BoxFit.cover,
-            ),
-          ),
           // Content
           SafeArea(
             child: BlocConsumer<AuthCubit, AuthState>(

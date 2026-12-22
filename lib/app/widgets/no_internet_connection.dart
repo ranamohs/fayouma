@@ -8,7 +8,7 @@ class NoInternetConnection extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: Scaffold(
+      home: TravelScaffold(
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
