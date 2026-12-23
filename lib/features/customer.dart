@@ -808,6 +808,8 @@ class _BookingsState extends State<Bookings> {
                               Text(
                                 "${ar ? 'عدد الأفراد' : 'Guests'}  ${r['guests']}",
                               ),
+                            if(r['check_out']!=null)
+                              Text("${ar?'المغادرة':'Check-out'} ${r['check_out']} · ${ar?'الغرف':'Rooms'} ${r['rooms']}"),
                             if (r['notes'] != null)
                               Padding(
                                 padding: const EdgeInsets.all(10),
@@ -866,8 +868,13 @@ class _BookingsState extends State<Bookings> {
   }
 }
 
+bool isStay(Json row) => row['stay_booking'] as bool? ??
+    RegExp(r'فنادق|فندق|منتجع|شاليه|فيلا|فيلات|إقامة|اقامة|hotel|resort|chalet|villa|accommodation',caseSensitive:false)
+        .hasMatch(row['category']?.toString() ?? '');
+
 class OrderForm extends StatefulWidget {
-  const OrderForm(this.row, this.booking, {super.key});
+  const OrderForm(this.row, this.booking, {super.key,this.initialNotes=''});
+  final String initialNotes;
   final Json row;
   final bool booking;
   @override
@@ -876,13 +883,23 @@ class OrderForm extends StatefulWidget {
 
 class _OrderFormState extends State<OrderForm> {
   String? appointment;
-  String notes = '', guests = '1', error = '';
+  late String notes = widget.initialNotes;
+  String guests = '1', rooms='1', error = '';
+  String? departure;
+  bool get stay => widget.booking && isStay(widget.row);
+  Future<void> pickDeparture() async {
+    if(appointment==null)return;
+    final day=DateTime.parse(appointment!);
+    final next=DateTime(day.year,day.month,day.day+1);
+    final date=await showDatePicker(context:context,firstDate:next,lastDate:next.add(const Duration(days:364)));
+    if(date!=null && mounted)setState((){departure=date.toIso8601String().substring(0,10);});
+  }
   bool busy = false;
   Future<void> pick() async {
     final now = DateTime.now();
     final date = await showDatePicker(
       context: context,
-      firstDate: now.subtract(const Duration(days: 1)),
+      firstDate: DateUtils.dateOnly(now),
       lastDate: DateTime(now.year + 3),
     );
     if (date == null || !mounted) return;
@@ -890,16 +907,23 @@ class _OrderFormState extends State<OrderForm> {
       context: context,
       initialTime: TimeOfDay.now(),
     );
-    if (t != null && mounted)
+    if (t != null && mounted) {
+      if (departure != null && !DateTime.parse(departure!).isAfter(date)) departure=null;
       setState(
         () => appointment =
             "${date.toIso8601String().substring(0, 10)} ${t.hour.toString().padLeft(2, '0')}:${t.minute.toString().padLeft(2, '0')}",
       );
+    }
   }
 
   Future<void> send(bool ar) async {
     if (busy) return;
     final count = int.tryParse(guests);
+    final roomCount=int.tryParse(rooms);
+    if(stay && (departure==null||roomCount==null||roomCount<1||roomCount>(count??0))){
+      setState(()=>error=ar?'اختار موعد الوصول والمغادرة وراجع عدد الغرف والأفراد':'Check arrival, departure, rooms and guests');
+      return;
+    }
     if (widget.booking
         ? (appointment == null || count == null || count < 1 || count > 1000)
         : notes.trim().isEmpty) {
@@ -916,7 +940,10 @@ class _OrderFormState extends State<OrderForm> {
         data: {
           'kind': widget.booking ? 'booking' : 'service',
           if (widget.booking) ...{'appointment': appointment, 'guests': count},
-          'notes': notes.trim(),
+          if(stay && widget.row['stay_booking']==true)...{'check_out':departure,'rooms':roomCount},
+          'notes': stay && widget.row['stay_booking']!=true
+              ? 'المغادرة: $departure | عدد الغرف: $roomCount\n${notes.trim()}'
+              : notes.trim(),
         },
       );
       orderVersion.value++;
@@ -937,7 +964,7 @@ class _OrderFormState extends State<OrderForm> {
       appBar: AppBar(
         title: Text(
           widget.booking
-              ? (ar ? 'حجز موعد' : 'Book a visit')
+              ? stay ? (ar?'طلب حجز إقامة':'Request a stay') : (ar ? 'حجز موعد' : 'Book a visit')
               : (ar ? 'طلب خدمة' : 'Request service'),
         ),
       ),
@@ -954,7 +981,7 @@ class _OrderFormState extends State<OrderForm> {
                 contentPadding: EdgeInsets.zero,
                 leading: const Icon(Icons.calendar_month),
                 title: Text(
-                  ar
+                  stay ? (ar?'الوصول بتوقيت القاهرة':'Check-in · Cairo time') : ar
                       ? 'التاريخ والوقت بتوقيت القاهرة'
                       : 'Date and time in Cairo',
                 ),
@@ -963,6 +990,14 @@ class _OrderFormState extends State<OrderForm> {
                 ),
                 onTap: pick,
               ),
+              if(stay)...[
+                ListTile(contentPadding:EdgeInsets.zero,leading:const Icon(Icons.hotel_outlined),
+                  title:Text(ar?'تاريخ المغادرة':'Check-out'),
+                  subtitle:Text(departure??(ar?'اختر الوصول أولًا':'Select arrival first')),
+                  onTap:appointment==null?null:pickDeparture),
+                TextFormField(initialValue:rooms,keyboardType:TextInputType.number,
+                  decoration:InputDecoration(labelText:ar?'عدد الغرف':'Rooms'),onChanged:(v)=>rooms=v),
+              ],
               TextFormField(
                 initialValue: guests,
                 keyboardType: TextInputType.number,
@@ -972,9 +1007,10 @@ class _OrderFormState extends State<OrderForm> {
                 onChanged: (v) => guests = v,
               ),
             ],
-            TextField(
+            TextFormField(
+              initialValue:notes,
               maxLines: 4,
-              maxLength: 2000,
+              maxLength: stay?1900:2000,
               onChanged: (v) => notes = v,
               decoration: InputDecoration(
                 labelText: widget.booking
@@ -984,6 +1020,7 @@ class _OrderFormState extends State<OrderForm> {
                           : 'Required service details'),
               ),
             ),
+            Text(ar?'طلبك بانتظار مراجعة الإدارة. تواصل مع مقدم الخدمة لتأكيد السعر والتوافر.':'Requests require review. Confirm rates and availability with the provider.'),
             if (error.isNotEmpty)
               Text(error, style: const TextStyle(color: Colors.red)),
             FilledButton(
@@ -1000,7 +1037,8 @@ class _OrderFormState extends State<OrderForm> {
 }
 
 class OrderActions extends StatelessWidget {
-  const OrderActions(this.row, {super.key});
+  const OrderActions(this.row, {super.key,this.itemNotes});
+  final String? itemNotes;
   final Json row;
   @override
   Widget build(BuildContext context) {
@@ -1009,7 +1047,7 @@ class OrderActions extends StatelessWidget {
       spacing: 8,
       children: [
         for (final kind in ['booking', 'service'])
-          if ([kind, 'both'].contains(row['order_mode']))
+          if ((itemNotes==null||kind=='service') && [kind, 'both'].contains(row['order_mode']))
             FilledButton(
               onPressed: () async {
                 if (!signed && !await login(context)) return;
@@ -1017,7 +1055,7 @@ class OrderActions extends StatelessWidget {
                 final ok = await Navigator.push<bool>(
                   context,
                   MaterialPageRoute(
-                    builder: (_) => OrderForm(row, kind == 'booking'),
+                    builder: (_) => OrderForm(row, kind == 'booking',initialNotes:itemNotes??''),
                   ),
                 );
                 if (ok == true && context.mounted)
@@ -1033,8 +1071,8 @@ class OrderActions extends StatelessWidget {
               },
               child: Text(
                 kind == 'booking'
-                    ? (ar ? 'احجز الآن' : 'Book now')
-                    : (ar ? 'اطلب الخدمة' : 'Request service'),
+                    ? isStay(row)?(ar?'احجز إقامة':'Book a stay'):(ar ? 'احجز الآن' : 'Book now')
+                    : itemNotes!=null?(ar?'اطلب الصنف':'Request item'):(ar ? 'اطلب الخدمة' : 'Request service'),
               ),
             ),
       ],

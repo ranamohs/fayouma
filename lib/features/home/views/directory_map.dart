@@ -13,10 +13,69 @@ import 'package:fayouma/core/caching/caching.dart';
 import 'package:fayouma/core/resources/app_colors.dart';
 
 part 'listing_details.dart';
+part 'fayoum_atlas.dart';
 part 'detail_widgets.dart';
 part 'saved_listings.dart';
 
 typedef _Row = Map<String, dynamic>;
+
+List<String> listingImages(Map<String,dynamic> row, {bool pin=false}) {
+  final base=Uri.parse(Config.BASE_URL);
+  final images=<String>{};
+  for(final raw in [
+    if(pin) row['logo'], row['cover'],
+    if(row['photos'] is List) ...row['photos'],
+    if(!pin) row['logo'],
+  ].whereType<String>()){
+    if(raw.trim().isEmpty) continue;
+    final part=Uri.tryParse(raw.trim());
+    if(part==null)continue;
+    var url=base.resolveUri(part);
+    if(url.host==base.host && base.scheme=='https' && url.scheme=='http'){
+      url=url.replace(scheme:'https');
+    }
+    if(url.scheme=='https'||(url.scheme=='http'&&base.scheme=='http')) images.add(url.toString());
+  }
+  return images.toList();
+}
+
+final _legacyPhotos = Expando<Future<List<String>>>();
+
+Future<List<String>> _loadPhotos(int id) async {
+  try {
+    final response = await NetworkHelper().get(
+      endPoint: '/listings/$id', language: 'ar', withToken: false,
+    );
+    return listingImages(response.data['listing'] as _Row);
+  } catch (_) {
+    return const [];
+  }
+}
+
+class ListingImage extends StatelessWidget {
+  const ListingImage(this.row,{required this.fallback,this.pin=false,super.key});
+  final Map<String,dynamic> row;
+  final Widget fallback;
+  final bool pin;
+  @override
+  Widget build(BuildContext context){
+    final images=listingImages(row,pin:pin);
+    Widget image(List<String> urls, int index) {
+      if(index>=urls.length)return fallback;
+      return Image.network(urls[index],fit:BoxFit.cover,cacheWidth:pin?160:480,
+        errorBuilder:(_,e,s)=>image(urls,index+1));
+    }
+    // Older directory responses only include the logo.
+    if (images.isEmpty && !row.containsKey('cover') &&
+        !row.containsKey('photos') && row['id'] is int) {
+      return FutureBuilder<List<String>>(
+        future: _legacyPhotos[row] ??= _loadPhotos(row['id'] as int),
+        builder: (_, snapshot) => image(snapshot.data ?? const [], 0),
+      );
+    }
+    return image(images,0);
+  }
+}
 
 class ListingPin extends StatelessWidget {
   const ListingPin(this.row,{super.key,this.size=30});
@@ -24,17 +83,13 @@ class ListingPin extends StatelessWidget {
   final double size;
   @override
   Widget build(BuildContext context){
-    final logo=(row['logo'] as String?)?.trim()??'';
     final name=(row['name'] as String?)?.trim()??'';
     final fallback=ColoredBox(color:sea,child:Center(child:name.isEmpty
       ?const Icon(Icons.place,color:gold,size:18)
       :Text(name.characters.first.toUpperCase(),style:TextStyle(fontSize:size*.46,color:Colors.white,fontWeight:FontWeight.bold))));
     return Container(width:size,height:size,padding:const EdgeInsets.all(2),
       decoration:const BoxDecoration(shape:BoxShape.circle,color:gold,boxShadow:[BoxShadow(color:Colors.black26,blurRadius:4,offset:Offset(0,2))]),
-      child:ClipOval(child:logo.isEmpty?fallback:ColoredBox(color:Colors.white,child:Image.network(
-        Uri.parse(Config.BASE_URL).resolve(logo).toString(),fit:BoxFit.contain,cacheWidth:160,
-        errorBuilder:(_,e,s)=>fallback,
-      ))));
+      child:ClipOval(child:ColoredBox(color:Colors.white,child:ListingImage(row,pin:true,fallback:fallback))));
   }
 }
 
@@ -54,7 +109,7 @@ Widget _photo(String? url, double size) {
     child: url == null || url.isEmpty
         ? fallback
         : Image.network(
-            url,
+            Uri.parse(Config.BASE_URL).resolve(url).toString(),
             fit: BoxFit.cover,
             errorBuilder: (_, e, s) => fallback,
           ),
@@ -256,187 +311,9 @@ class _DirectoryMapState extends State<DirectoryMap> {
                             },
                           ),
                         )
-                      else ...[
-                        Expanded(
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 12),
-                            child: ClipRRect(
-                              borderRadius: BorderRadius.circular(24),
-                              child: FlutterMap(
-                                key: ValueKey(
-                                  points.map((r) => r['id']).join(','),
-                                ),
-                                options: MapOptions(
-                                  initialCameraFit: CameraFit.coordinates(
-                                    coordinates: points.map(_position).toList(),
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 80,
-                                      vertical: 50,
-                                    ),
-                                    maxZoom: 14,
-                                  ),
-                                ),
-                                children: [
-                                  TileLayer(
-                                    urlTemplate:
-                                        'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
-                                    userAgentPackageName: 'com.fayouma.fayouma',
-                                  ),
-                                  Builder(
-                                    builder: (mapContext) {
-                                      final compact =
-                                          points.length > 1 &&
-                                          MapCamera.of(mapContext).zoom < 12;
-                                      return MarkerLayer(
-                                        markers: [
-                                          for (final r in points)
-                                            Marker(
-                                              point: _position(r),
-                                              width: compact ? 34 : 128,
-                                              height: compact ? 40 : 58,
-                                              alignment: Alignment.topCenter,
-                                              child: GestureDetector(
-                                                onTap: () => open(r),
-                                                child: compact
-                                                    ? Tooltip(
-                                                        message: r['name'],
-                                                        child:ListingPin(r),
-                                                      )
-                                                    : Stack(
-                                                        alignment:
-                                                            Alignment.topCenter,
-                                                        children: [
-                                                          const Positioned(
-                                                            bottom: -10,
-                                                            child: Icon(
-                                                              Icons
-                                                                  .arrow_drop_down,
-                                                              size: 40,
-                                                              color: Color(
-                                                                0xff00383e,
-                                                              ),
-                                                            ),
-                                                          ),
-                                                          Container(
-                                                            height: 45,
-                                                            padding:
-                                                                const EdgeInsets.all(
-                                                                  5,
-                                                                ),
-                                                            decoration: BoxDecoration(
-                                                              color:
-                                                                  const Color(
-                                                                    0xff00383e,
-                                                                  ),
-                                                              borderRadius:
-                                                                  BorderRadius.circular(
-                                                                    16,
-                                                                  ),
-                                                              boxShadow: const [
-                                                                BoxShadow(
-                                                                  color: Colors
-                                                                      .black26,
-                                                                  blurRadius: 9,
-                                                                  offset:
-                                                                      Offset(
-                                                                        0,
-                                                                        3,
-                                                                      ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                            child: Row(
-                                                              children: [
-                                                                ListingPin(r),const SizedBox(
-                                                                  width: 5,
-                                                                ),
-                                                                Expanded(
-                                                                  child: Column(
-                                                                    mainAxisSize:
-                                                                        MainAxisSize
-                                                                            .min,
-                                                                    crossAxisAlignment:
-                                                                        CrossAxisAlignment
-                                                                            .start,
-                                                                    children: [
-                                                                      Text(
-                                                                        r['name'],
-                                                                        maxLines:
-                                                                            1,
-                                                                        overflow:
-                                                                            TextOverflow.ellipsis,
-                                                                        style: const TextStyle(
-                                                                          color:
-                                                                              Colors.white,
-                                                                          fontSize:
-                                                                              11,
-                                                                          height:
-                                                                              1.4,
-                                                                          fontWeight:
-                                                                              FontWeight.bold,
-                                                                        ),
-                                                                      ),
-                                                                      Text(
-                                                                        _score(
-                                                                          r,
-                                                                          ar,
-                                                                        ),
-                                                                        maxLines:
-                                                                            1,
-                                                                        style: const TextStyle(
-                                                                          color: Color(
-                                                                            0xffffc565,
-                                                                          ),
-                                                                          height:
-                                                                              1.3,
-                                                                          fontSize:
-                                                                              10,
-                                                                        ),
-                                                                      ),
-                                                                    ],
-                                                                  ),
-                                                                ),
-                                                              ],
-                                                            ),
-                                                          ),
-                                                        ],
-                                                      ),
-                                              ),
-                                            ),
-                                        ],
-                                      );
-                                    },
-                                  ),
-                                  RichAttributionWidget(
-                                    attributions: [
-                                      TextSourceAttribution(
-                                        'OpenStreetMap contributors',
-                                        onTap: () => launchUrl(
-                                          Uri.parse(
-                                            'https://www.openstreetmap.org/copyright',
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ),
-                        TextButton.icon(
-                          style: TextButton.styleFrom(
-                            foregroundColor: AppColors.primaryColor,
-                          ),
-                          onPressed: () => setState(() => list = true),
-                          icon: const Icon(Icons.list),
-                          label: Text(
-                            ar
-                                ? 'كل الأنشطة والخدمات (${rows.length})'
-                                : 'All listings (${rows.length})',
-                          ),
-                        ),
-                      ],
+                      else
+                        Expanded(child: FayoumAtlas(points, onOpen: open,
+                          overview: category == null && query.isEmpty && widget.categoryId == null)),
                     ],
                   );
                 },

@@ -152,12 +152,7 @@ class _ListingDetailsState extends State<ListingDetailsPage> {
                     'thu': 'Thursday',
                     'fri': 'Friday',
                   };
-            final photos = <String>{
-              if (_present(r['cover'])) r['cover'],
-              ...(r['photos'] as List? ?? []).whereType<String>().where(
-                _present,
-              ),
-            }.toList();
+            final photos = listingImages({...r,'logo':null});
             final menu = _rows(
               r['menu'],
             ).where((s) => _rows(s['items']).isNotEmpty).toList();
@@ -237,7 +232,7 @@ class _ListingDetailsState extends State<ListingDetailsPage> {
                         context,
                         MaterialPageRoute(
                           builder: (_) =>
-                              ListingMenu(sections: menu, name: r['name']),
+                              ListingMenu(sections: menu, name: r['name'], listing:r),
                         ),
                       ),
                       icon: const Icon(Icons.restaurant_menu),

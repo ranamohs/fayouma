@@ -161,7 +161,8 @@ class _GalleryState extends State<_Gallery> {
 }
 
 class ListingMenu extends StatefulWidget {
-  const ListingMenu({super.key, required this.sections, required this.name});
+  const ListingMenu({super.key, required this.sections, required this.name, this.listing});
+  final Map<String,dynamic>? listing;
   final List<Map<String, dynamic>> sections;
   final String name;
   @override
@@ -251,7 +252,7 @@ class _ListingMenuState extends State<ListingMenu> {
                             onTap: () => Navigator.push(
                               c,
                               MaterialPageRoute(
-                                builder: (_) => _MenuItemPage(item),
+                                builder: (_) => _MenuItemPage(item,widget.listing),
                               ),
                             ),
                           ),
@@ -267,7 +268,8 @@ class _ListingMenuState extends State<ListingMenu> {
 }
 
 class _MenuItemPage extends StatefulWidget {
-  const _MenuItemPage(this.item);
+  const _MenuItemPage(this.item,this.listing);
+  final _Row? listing;
   final _Row item;
   @override
   State<_MenuItemPage> createState() => _MenuItemPageState();
@@ -357,6 +359,13 @@ class _MenuItemPageState extends State<_MenuItemPage> {
                         : null,
                   ),
               ], title: ar ? 'الإضافات' : 'Extras'),
+            if (available && widget.listing!=null)
+              OrderActions(widget.listing!,itemNotes:[
+                item['name'],
+                if(size!=null)label(variants[size!]),
+                for(final i in extras) '+ ${label(additions[i])}',
+                if(total!=null)_money(total,ar),
+              ].join(' · ')),
             if (available && (variants.isNotEmpty || additions.isNotEmpty))
               _Panel(
                 [Text(_money(total, ar), style: _heading)],

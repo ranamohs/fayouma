@@ -2,7 +2,6 @@ import 'dart:async';
 import 'dart:ui';
 
 import 'package:fayouma/core/caching/caching.dart';
-import 'package:fayouma/core/caching/caching.dart';
 import 'package:fayouma/core/logger/talker.dart';
 import 'package:fayouma/core/manager/notification/notification_manager.dart';
 import 'package:fayouma/core/manager/onesignal/onesignal_service.dart';
@@ -22,6 +21,9 @@ void main() async {
         () async {
       await initialConfigurations();
       runApp(const App());
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        unawaited(OneSignalService.instance.initialize());
+      });
       MyTalker.instance.talker.info('App is started');
     },
         (error, stack) => MyTalker.instance.talker.handle(
@@ -42,8 +44,6 @@ Future<void> initialConfigurations() async {
   );
 
   await Caching.init();
-
-  await OneSignalService.instance.initialize();
 
   await SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,

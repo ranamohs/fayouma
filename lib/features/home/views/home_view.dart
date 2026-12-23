@@ -14,6 +14,7 @@ import '../../categories/data/category_model.dart';
 import '../../categories/widgets/category_shimmer_loading.dart';
 
 import '../../customer.dart';
+import 'directory_map.dart';
 import '../widget/home_app_bar.dart';
 import '../widget/home_search_bar.dart';
 import '../widget/home_banner_section.dart';
@@ -32,7 +33,16 @@ class HomeView extends StatefulWidget {
 
 class _HomeViewState extends State<HomeView> {
  late Future<List<Json>> places; String? language;
- Future<List<Json>> loadPlaces()async{final res=await NetworkHelper().get(endPoint:'/listings',withToken:false,language:language);return (res.data['listings'] as List).cast<Json>();}
+ Future<List<Json>> loadPlaces() async {
+   final rows = <Json>[];
+   final code = language;
+   for (int page = 1; ; page++) {
+     final res = await NetworkHelper().get(endPoint:'/listings',withToken:false,
+       language:code, params:{'page':page});
+     rows.addAll((res.data['listings'] as List).cast<Json>());
+     if (res.data['more'] != true || !mounted || language != code) return rows;
+   }
+ }
   void reload() {
     setState(() {
       places = loadPlaces();
@@ -66,6 +76,23 @@ class _HomeViewState extends State<HomeView> {
                       const SliverToBoxAdapter(child: HomeAppBar()),
 
                       const SliverToBoxAdapter(child: HomeSearchBar()),
+                      SliverToBoxAdapter(child: FutureBuilder<List<Json>>(
+                        future: places,
+                        builder: (context, snapshot) {
+                          final points = snapshot.data?.where((r) =>
+                            r['latitude'] is num && r['longitude'] is num).toList() ?? <Json>[];
+                          if (points.isEmpty) return const SizedBox.shrink();
+                          return Padding(
+                            padding: const EdgeInsets.fromLTRB(10, 8, 10, 16),
+                            child: AspectRatio(aspectRatio: 1.5, child: FayoumAtlas(
+                              points, preview: true, onOpen: (row) async {
+                                final changed = await showPlace(context, row['id']);
+                                if (mounted && changed == true) reload();
+                              },
+                            )),
+                          );
+                        },
+                      )),
 
                       SliverToBoxAdapter(
                         child: BlocBuilder<BannerCubit, BannerState>(

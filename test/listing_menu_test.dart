@@ -1,3 +1,4 @@
+import 'package:fayouma/features/customer.dart';
 import 'package:fayouma/core/caching/caching.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fayouma/features/home/views/directory_map.dart';
@@ -41,6 +42,18 @@ Widget menu(String language) => MaterialApp(
 );
 
 void main() {
+  test('pins prefer logos and cards prefer covers with gallery fallback', () {
+    final row = {'logo':'/logo.jpg','cover':'/cover.jpg','photos':['/photo.jpg','/cover.jpg','']};
+    final urls = listingImages(row);
+    expect(urls.map((s)=>Uri.parse(s).path), ['/cover.jpg','/photo.jpg','/logo.jpg']);
+    expect(listingImages(row,pin:true).first,urls.last);
+    expect(urls.first,startsWith('https://'));
+  });
+  test('stay fields follow the server flag or legacy category', () {
+    expect(isStay({'category':'فنادق'}),isTrue);
+    expect(isStay({'category':'Hotels','stay_booking':false}),isFalse);
+    expect(isStay({'category':'مطاعم'}),isFalse);
+  });
   testWidgets(
     'A failed listing can retry with minimal data on a narrow screen',
     (tester) async {

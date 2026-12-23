@@ -60,11 +60,6 @@ class HomeRecommended extends StatelessWidget{final Future<List<Json>> data;fina
                 separatorBuilder: (_, i) => SizedBox(width: 12.w),
                 itemBuilder: (_, i) {
                   final row = rows[i];
-                  final url =
-                      [row['cover'],row['logo'],row['area_image'],row['city_image']]
-                          .whereType<String>()
-                          .where((v) => v.startsWith('https://'))
-                          .firstOrNull;
                   final name = row['name'].toString().toLowerCase();
                   final background =
                       name.contains('rayan') || name.contains('الريان')
@@ -87,14 +82,7 @@ class HomeRecommended extends StatelessWidget{final Future<List<Json>> data;fina
                         child: Stack(
                           fit: StackFit.expand,
                           children: [
-                            if (url == null)
-                              fallback
-                            else
-                              Image.network(
-                                url,
-                                fit: BoxFit.cover,
-                                errorBuilder: (_, e, s) => fallback,
-                              ),
+                            ListingImage(row, fallback: fallback),
                             const DecoratedBox(
                               decoration: BoxDecoration(
                                 gradient: LinearGradient(

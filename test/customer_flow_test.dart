@@ -89,7 +89,10 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(
-        find.image(const AssetImage('assets/png/login_image.png')),
+        find.byWidgetPredicate((widget) =>
+          widget is DecoratedBox && widget.decoration is BoxDecoration &&
+          (widget.decoration as BoxDecoration).image?.image ==
+              const AssetImage('assets/png/home_bg.png')),
         findsOneWidget,
       );
       expect(find.text('أنشئ حسابك'), findsOneWidget);
